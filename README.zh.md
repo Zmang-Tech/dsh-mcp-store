@@ -1,5 +1,7 @@
 # dsh-mcp-manager
 
+[![CI](https://github.com/Zmang-Tech/dsh-mcp-manager/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/Zmang-Tech/dsh-mcp-manager/actions/workflows/ci.yml)
+
 **DeepSeek Harness（DSH）** 的统一 MCP 与插件管理器：在侧边栏用一个控制台管理 Host 上的 MCP
 服务与插件清单，并可从国内开源 **魔搭（ModelScope）MCP 广场**安装 MCP 服务（另含私有本地索引与
 离线内置精选来源）。
@@ -137,7 +139,11 @@ JSON（根就是服务映射的文档也可接受）；Host 会校验每个条�
 npm test          # 单元测试：Host 路由（模拟 Host 服务）、市场适配器（stub fetch）、
                   # YAML 子集、条目归一化、客户端模块（vm）
 npm run check     # node --check + 清单/资源校验 + 测试
+python3 scripts/build_zip.py   # dist/dsh-mcp-manager-v<版本>.zip（POSIX 路径的发布包）
 ```
+
+CI 会在每次 push 与 pull request 时运行 `npm run check` 并构建发布 zip；推送 `v<版本>` 标签会创建
+GitHub Release，附件为 `dsh-mcp-manager-v<版本>.zip`。
 
 目录结构：
 
@@ -154,6 +160,7 @@ npm run check     # node --check + 清单/资源校验 + 测试
 | `lib/entries.js` | 服务条目归一化与配置 diff |
 | `lib/tools.js` | 从 `ctx.tools` 投影实时 MCP 工具 schema |
 | `scripts/validate.mjs` | 静态清单/资源校验 |
+| `scripts/build_zip.py` | 发布 zip 构建器（POSIX 条目路径、包根目录） |
 | `tests/` | 单元测试（`node --test`） |
 
 无运行时依赖。Host 半只导入 Node 内置模块与本地模块；浏览器半只从壳的模块表导入 React，不导入
@@ -161,12 +168,11 @@ npm run check     # node --check + 清单/资源校验 + 测试
 
 ## 仓库标签
 
-在 GitHub 仓库设置以下 topics，便于与其他 DSH 插件一起被检索：
-
-`dsh` · `dsh-plugin` · `deepseek-harness`
+GitHub topics：`dsh` · `dsh-plugin` · `deepseek-harness` · `mcp` · `mcp-manager` · `mcp-market` ·
+`model-context-protocol` · `modelscope`。
 
 （同样的标识也列在 `package.json` 的 `keywords` 中。）
 
 ## 许可证
 
-Apache-2.0，见 [LICENSE](LICENSE)。
+Apache-2.0，见 [LICENSE](LICENSE)。维护者：Zmang-Tech。

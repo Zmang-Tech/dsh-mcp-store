@@ -1,5 +1,7 @@
 # dsh-mcp-manager
 
+[![CI](https://github.com/Zmang-Tech/dsh-mcp-manager/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/Zmang-Tech/dsh-mcp-manager/actions/workflows/ci.yml)
+
 Unified MCP and plugin manager for **DeepSeek Harness (DSH)** — a sidebar console that manages the
 Host's MCP server fleet and plugin inventory in one place, and installs MCP servers from the Chinese
 open-source **ModelScope MCP plaza** (with a private local index and an offline curated list as
@@ -168,7 +170,11 @@ save writes the profile patch, not a plugin-private file.
 npm test          # unit tests: host routes (fake Host services), market adapters (stub fetch),
                   # YAML subset, entry normalization, client module via vm
 npm run check     # node --check + manifest/resource validation + tests
+python3 scripts/build_zip.py   # dist/dsh-mcp-manager-v<version>.zip with POSIX entry paths
 ```
+
+CI runs `npm run check` and builds the release zip on every push and pull request. Pushing a tag
+`v<version>` publishes a GitHub release whose asset is `dsh-mcp-manager-v<version>.zip`.
 
 Layout:
 
@@ -185,6 +191,7 @@ Layout:
 | `lib/entries.js` | Server entry normalization and configuration diffs |
 | `lib/tools.js` | Live MCP tool schema projection from `ctx.tools` |
 | `scripts/validate.mjs` | Static manifest/resource checks |
+| `scripts/build_zip.py` | Release zip builder (POSIX entry paths, package-root folder) |
 | `tests/` | Unit tests (`node --test`) |
 
 No runtime dependencies. The Host half imports Node built-ins and local modules only; the browser
@@ -192,12 +199,11 @@ half imports React from the shell's module table and no Harness Client package.
 
 ## Repository topics
 
-Set these GitHub topics on the repository so the plugin is discoverable with other DSH plugins:
-
-`dsh` · `dsh-plugin` · `deepseek-harness`
+GitHub topics: `dsh` · `dsh-plugin` · `deepseek-harness` · `mcp` · `mcp-manager` · `mcp-market` ·
+`model-context-protocol` · `modelscope`.
 
 (The same identifiers are listed in `package.json` `keywords`.)
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](LICENSE). Maintained by Zmang-Tech.

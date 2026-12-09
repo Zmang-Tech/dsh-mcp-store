@@ -1,0 +1,46 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to publish a release for, such as v0.1.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build zip and publish GitHub release
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Verify plugin (syntax, resources, tests)
+        run: npm run check
+
+      - name: Build release zip
+        run: python3 scripts/build_zip.py
+
+      - name: Create GitHub release with the zip asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$RELEASE_TAG" \
+            "dist/dsh-mcp-manager-${RELEASE_TAG}.zip" \
+            --title "dsh-mcp-manager ${RELEASE_TAG}" \
+            --generate-notes

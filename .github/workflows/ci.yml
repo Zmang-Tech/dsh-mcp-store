@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - dev
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check and package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Read plugin version
+        run: echo "VERSION=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+
+      - name: Verify plugin (syntax, resources, tests)
+        run: npm run check
+
+      - name: Build release zip
+        run: python3 scripts/build_zip.py
+
+      - name: Upload release zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsh-mcp-manager-v${{ env.VERSION }}
+          path: dist/dsh-mcp-manager-v${{ env.VERSION }}.zip
+          if-no-files-found: error
+          retention-days: 14
