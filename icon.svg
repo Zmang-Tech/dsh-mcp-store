@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="MCP manager">
+  <defs>
+    <linearGradient id="dsmm-list" x1="6" y1="9" x2="20" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5b7cfa"/>
+      <stop offset="1" stop-color="#3f5bd6"/>
+    </linearGradient>
+    <linearGradient id="dsmm-plug" x1="22" y1="7" x2="31" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2ec4b6"/>
+      <stop offset="1" stop-color="#159a8e"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5.5" y="10" width="13" height="3.6" rx="1.8" fill="url(#dsmm-list)" stroke="none"/>
+    <rect x="5.5" y="16.2" width="13" height="3.6" rx="1.8" fill="url(#dsmm-list)" stroke="none" opacity="0.72"/>
+    <rect x="5.5" y="22.4" width="13" height="3.6" rx="1.8" fill="url(#dsmm-list)" stroke="none" opacity="0.45"/>
+    <path d="M19.4 18h1.8" stroke="url(#dsmm-plug)" stroke-width="1.8"/>
+    <path d="M24 7.4v3.2M29 7.4v3.2" stroke="url(#dsmm-plug)" stroke-width="2"/>
+    <rect x="21.4" y="10.6" width="10.2" height="13.4" rx="4.2" fill="url(#dsmm-plug)" stroke="none"/>
+    <path d="M26.5 14.4v4.6M24.2 16.7h4.6" stroke="#f4fffd" stroke-width="1.9"/>
+    <path d="M26.5 24v3.4" stroke="url(#dsmm-plug)" stroke-width="1.8"/>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+# Changelog
+
+## 0.1.0
+
+First release.
+
+- Sidebar console with four tabs: MCP servers, plugins, MCP market, and configuration.
+- MCP fleet view over the shipped `@deepseek-ai/dsh-mcp-manager`: live status, per-server tool
+  schemas read from the Host tool registry, add/edit/enable/disable/delete forms, connection test
+  without touching the live instance, and reconnect.
+- Plugin inventory view over `ctx.pluginManager` with bundle and addressable-row enablement toggles.
+- ModelScope (魔搭) MCP market adapter over its public OpenAPI: search, detail, direct install from
+  `server_config`, optional token for private details and hosted deployment; local JSON index and
+  offline curated fallback sources.
+- Configuration editor for the manager's `servers` mapping in a dependency-free YAML subset (JSON is
+  accepted too), saved through the Host configuration editor with revision checks.
+- Bilingual English/Chinese documentation and UI dictionaries.
+- UX hardening from review: single in-flight operation tracking per server, localized probe
+  results, tools refresh and re-test, disabled/cleanup action gating, delete confirmation with a
+  target name, focus-trapped dialogs that cannot be dismissed while saving, tab and configuration
+  draft persistence across panel navigation, stale-write conflict recovery, required market-field
+  validation, overwrite confirmation, and http(s)-only sanitization of untrusted market links.
+- Host route unit tests, market adapter tests with a stubbed fetch, YAML/entry tests, and a vm-based
+  client module test; static manifest/resource validation script.

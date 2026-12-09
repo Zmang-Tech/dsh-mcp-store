@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="MCP manager sidebar console with server statuses, tool lists, and a market panel">
+  <defs>
+    <linearGradient id="dsmm-preview-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b7cfa"/>
+      <stop offset="1" stop-color="#3f5bd6"/>
+    </linearGradient>
+    <linearGradient id="dsmm-preview-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2ec4b6"/>
+      <stop offset="1" stop-color="#159a8e"/>
+    </linearGradient>
+  </defs>
+  <!-- window frame -->
+  <g fill="none" stroke="#8b97ad" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="32" y="26" width="576" height="248" rx="18" fill="#5b7cfa" fill-opacity="0.05"/>
+    <rect x="32" y="26" width="576" height="248" rx="18"/>
+    <path d="M150 26v248" stroke-opacity="0.7"/>
+  </g>
+  <!-- sidebar -->
+  <g>
+    <rect x="48" y="44" width="86" height="12" rx="6" fill="url(#dsmm-preview-accent)" opacity="0.9"/>
+    <rect x="48" y="66" width="66" height="8" rx="4" fill="#8b97ad" opacity="0.35"/>
+    <rect x="44" y="88" width="94" height="28" rx="9" fill="url(#dsmm-preview-accent)" opacity="0.14"/>
+    <rect x="52" y="96" width="12" height="12" rx="4" fill="url(#dsmm-preview-teal)"/>
+    <rect x="70" y="98" width="56" height="8" rx="4" fill="url(#dsmm-preview-accent)"/>
+    <rect x="52" y="126" width="12" height="12" rx="4" fill="#8b97ad" opacity="0.6"/>
+    <rect x="70" y="128" width="48" height="8" rx="4" fill="#8b97ad" opacity="0.55"/>
+    <rect x="52" y="152" width="12" height="12" rx="4" fill="#8b97ad" opacity="0.6"/>
+    <rect x="70" y="154" width="54" height="8" rx="4" fill="#8b97ad" opacity="0.55"/>
+    <rect x="52" y="178" width="12" height="12" rx="4" fill="#8b97ad" opacity="0.6"/>
+    <rect x="70" y="180" width="42" height="8" rx="4" fill="#8b97ad" opacity="0.55"/>
+    <rect x="48" y="228" width="70" height="20" rx="8" fill="#8b97ad" opacity="0.14"/>
+  </g>
+  <!-- header -->
+  <g>
+    <rect x="172" y="48" width="150" height="12" rx="6" fill="#8b97ad" opacity="0.75"/>
+    <rect x="172" y="68" width="220" height="8" rx="4" fill="#8b97ad" opacity="0.35"/>
+    <rect x="512" y="46" width="24" height="24" rx="7" fill="#8b97ad" opacity="0.14"/>
+    <rect x="544" y="46" width="24" height="24" rx="7" fill="#8b97ad" opacity="0.14"/>
+  </g>
+  <!-- summary chips -->
+  <g>
+    <rect x="172" y="90" width="70" height="18" rx="9" stroke="#3dbb7a" stroke-width="1.4" fill="#3dbb7a" fill-opacity="0.1"/>
+    <circle cx="183" cy="99" r="3.4" fill="#3dbb7a"/>
+    <rect x="250" y="90" width="58" height="18" rx="9" stroke="#8b97ad" stroke-width="1.4" fill="none"/>
+    <rect x="316" y="90" width="62" height="18" rx="9" stroke="#e0a23c" stroke-width="1.4" fill="#e0a23c" fill-opacity="0.12"/>
+    <circle cx="327" cy="99" r="3.4" fill="#e0a23c"/>
+  </g>
+  <!-- server cards -->
+  <g>
+    <rect x="172" y="122" width="238" height="44" rx="11" fill="#5b7cfa" fill-opacity="0.06" stroke="#8b97ad" stroke-width="1.4"/>
+    <circle cx="190" cy="144" r="4.4" fill="#3dbb7a"/>
+    <rect x="202" y="135" width="82" height="9" rx="4.5" fill="#8b97ad" opacity="0.8"/>
+    <rect x="202" y="150" width="132" height="6" rx="3" fill="#8b97ad" opacity="0.35"/>
+    <rect x="342" y="138" width="26" height="14" rx="7" fill="#3dbb7a" fill-opacity="0.55"/>
+    <circle cx="361" cy="145" r="4.6" fill="#f4f7fb"/>
+    <rect x="376" y="135" width="24" height="18" rx="7" fill="#5b7cfa" fill-opacity="0.18" stroke="#5b7cfa" stroke-width="1.2"/>
+
+    <rect x="172" y="174" width="238" height="76" rx="11" fill="#5b7cfa" fill-opacity="0.06" stroke="#8b97ad" stroke-width="1.4"/>
+    <circle cx="190" cy="192" r="4.4" fill="#3dbb7a"/>
+    <rect x="202" y="183" width="68" height="9" rx="4.5" fill="#8b97ad" opacity="0.8"/>
+    <rect x="202" y="198" width="110" height="6" rx="3" fill="#8b97ad" opacity="0.35"/>
+    <path d="M182 214h218" stroke="#8b97ad" stroke-width="1.2" stroke-opacity="0.5"/>
+    <rect x="188" y="222" width="92" height="8" rx="4" fill="url(#dsmm-preview-teal)" opacity="0.85"/>
+    <rect x="188" y="236" width="54" height="6" rx="3" fill="#8b97ad" opacity="0.35"/>
+    <rect x="292" y="220" width="72" height="9" rx="4.5" fill="#8b97ad" opacity="0.22"/>
+    <rect x="292" y="234" width="96" height="7" rx="3.5" fill="#8b97ad" opacity="0.18"/>
+    <rect x="360" y="222" width="40" height="20" rx="8" fill="#8b97ad" opacity="0.14"/>
+  </g>
+  <!-- market panel -->
+  <g>
+    <rect x="422" y="122" width="138" height="176" rx="11" fill="#2ec4b6" fill-opacity="0.05" stroke="#8b97ad" stroke-width="1.4"/>
+    <rect x="436" y="136" width="74" height="9" rx="4.5" fill="url(#dsmm-preview-teal)"/>
+    <rect x="436" y="160" width="110" height="28" rx="8" fill="#8b97ad" opacity="0.1" stroke="#8b97ad" stroke-opacity="0.5" stroke-width="1.1"/>
+    <rect x="444" y="168" width="58" height="7" rx="3.5" fill="#8b97ad" opacity="0.55"/>
+    <rect x="444" y="179" width="40" height="5" rx="2.5" fill="#8b97ad" opacity="0.3"/>
+    <rect x="512" y="168" width="26" height="13" rx="6" fill="url(#dsmm-preview-accent)" opacity="0.8"/>
+    <rect x="436" y="194" width="110" height="28" rx="8" fill="#8b97ad" opacity="0.1" stroke="#8b97ad" stroke-opacity="0.5" stroke-width="1.1"/>
+    <rect x="444" y="202" width="64" height="7" rx="3.5" fill="#8b97ad" opacity="0.55"/>
+    <rect x="444" y="213" width="46" height="5" rx="2.5" fill="#8b97ad" opacity="0.3"/>
+    <rect x="512" y="202" width="26" height="13" rx="6" fill="url(#dsmm-preview-accent)" opacity="0.8"/>
+    <rect x="436" y="228" width="110" height="28" rx="8" fill="#8b97ad" opacity="0.1" stroke="#8b97ad" stroke-opacity="0.5" stroke-width="1.1"/>
+    <rect x="444" y="236" width="52" height="7" rx="3.5" fill="#8b97ad" opacity="0.55"/>
+    <rect x="444" y="247" width="38" height="5" rx="2.5" fill="#8b97ad" opacity="0.3"/>
+    <rect x="512" y="236" width="26" height="13" rx="6" fill="url(#dsmm-preview-accent)" opacity="0.8"/>
+    <rect x="436" y="268" width="90" height="6" rx="3" fill="#8b97ad" opacity="0.28"/>
+  </g>
+  <!-- connection curve from sidebar to servers -->
+  <path d="M214 206c-6 0-10-4-10-10v-30c0-6-4-10-10-10" stroke="url(#dsmm-preview-teal)" stroke-width="1.6" stroke-opacity="0.55" fill="none" stroke-linecap="round"/>
+</svg>

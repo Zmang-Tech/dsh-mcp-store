@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "MCP manager",
+    "description": "Adds an MCP manager to the sidebar. It lists every MCP server the Host runs with its live status, tools, and errors; adds, edits, enables, disables, deletes, restarts, and tests servers through forms or a configuration editor; and installs MCP servers from the domestic open-source ModelScope MCP plaza plus a private local index and a curated fallback. It also shows the Host's plugin inventory so you can enable or disable bundles and rows in the same panel.",
+    "detail": "docs/DETAIL.md"
+  }
+}

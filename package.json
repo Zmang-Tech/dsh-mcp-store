@@ -1,0 +1,73 @@
+{
+  "name": "dsh-mcp-manager",
+  "version": "0.1.0",
+  "description": "Unified MCP and plugin manager for DeepSeek Harness: a sidebar console to add, edit, enable, test, and reconnect MCP servers, browse the MCP tools each server provides, inspect every active plugin, and install MCP servers from the domestic open-source ModelScope MCP plaza plus a private local index and curated fallback.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "dsh-mcp-manager contributors"
+  },
+  "type": "module",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "homepage": "https://github.com/Zmang-Tech/dsh-mcp-manager#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zmang-Tech/dsh-mcp-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zmang-Tech/dsh-mcp-manager/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "mcp",
+    "mcp-manager",
+    "model-context-protocol",
+    "mcp-market",
+    "modelscope",
+    "plugin-manager",
+    "sidebar-console"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check": "node --check index.js && node --check client.js && node scripts/validate.mjs && node --test \"tests/*.test.mjs\""
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

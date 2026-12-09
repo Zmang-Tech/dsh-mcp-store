@@ -1,0 +1,203 @@
+# dsh-mcp-manager
+
+Unified MCP and plugin manager for **DeepSeek Harness (DSH)** — a sidebar console that manages the
+Host's MCP server fleet and plugin inventory in one place, and installs MCP servers from the Chinese
+open-source **ModelScope MCP plaza** (with a private local index and an offline curated list as
+additional sources).
+
+English | [中文](README.zh.md)
+
+**Repository topics:** `dsh` · `dsh-plugin` · `deepseek-harness`
+
+## What it does
+
+The plugin adds an **MCP manager** entry to the Web sidebar. Its page has four tabs:
+
+| Tab | What you can do |
+|---|---|
+| **MCP servers** | See every managed MCP server with its live status (connected, connecting, reconnecting, disabled, waiting for credentials, cleanup failure), add/edit/enable/disable/delete servers with a form, test a connection without touching the running instance, reconnect a server, and browse the tools each server currently provides (name, description, and parameter schema). |
+| **Plugins** | Read the Host's plugin inventory in one snapshot: every bundle, each declared plugin row, its fiber phase, diagnostics, and read-only reasons; toggle bundles and addressable rows. |
+| **MCP market** | Search a domestic open-source MCP market, inspect an entry, and install it into the current profile. The default source is the ModelScope MCP plaza; a private/local JSON index and an offline curated list are included. |
+| **Configuration** | Edit the `servers` mapping of the shipped MCP manager as YAML (or JSON) and save it through the Host configuration editor, so the profile patch stays the source of truth. |
+
+The management logic is not duplicated: the plugin reads and drives the shipped Host services —
+`@deepseek-ai/dsh-mcp-manager` (`ctx.mcpManager`), the settings/config editor
+(`ctx.settings`, `ctx.configEditor`), the plugin manager (`ctx.pluginManager`), and the live tool
+registry (`ctx.tools`). Configuration writes use the same path-addressed settings edits the built-in
+configuration surfaces use, so unrelated or inherited servers are never restated by an edit.
+
+## Requirements
+
+- A DSH Web/Desktop profile that mounts the shipped MCP manager row (`@deepseek-ai/dsh-mcp-manager`).
+  The standard Web and Desktop bundles mount it as the `mcp-manager` row.
+- The profile's settings and config-editor rows (`@deepseek-ai/dsh-settings`, `@deepseek-ai/dsh-config-editor`),
+  which the base bundle already provides.
+- Verified against DSH `0.2.2-rc.5` on Windows Desktop. Other surfaces may hide the sidebar entry.
+
+Missing services do not fail plugin activation for the parts this plugin *reads*: the MCP manager,
+settings, config editor, plugin manager, and tool registry are all optional and the panel reports
+what is absent while keeping the rest usable (for example it still lists plugin-registered MCP
+servers). Two services are required — the Web connection that registers the JSON routes and the
+tool registry — and both are present in the standard Web and Desktop bundles.
+
+## Install
+
+### From the Plugins page
+
+Open **Settings → Plugins**, choose **Add plugin**, and point it at this directory (local folder
+install) or, once published, at the package name `dsh-mcp-manager`. The bundle row
+`dsh-mcp-manager` appears in the plugin list, and the **MCP manager** entry appears in the sidebar.
+
+### While developing
+
+```bash
+npm run check   # syntax, manifest/resources validation, unit tests
+```
+
+Install the linked directory with the DSH plugin manager (`install_bundle` with this package
+directory), then reload the page. The `dsh.client` declaration in `package.json` makes the Web shell
+load `client.js`; no separate build step is required.
+
+## Using it
+
+### MCP servers
+
+- **Add MCP** opens the entry form. Choose a transport:
+  - `stdio` runs a local command (`command`, one argument per line, optional `KEY=VALUE` env,
+    optional working directory).
+  - `streamable-http` connects to a remote endpoint (`url` plus optional `KEY: VALUE` headers).
+  - For secrets use the manager's `${credential:NAME}` template instead of plaintext; the Host
+    resolves it through its credentials provider.
+- **Test connection** probes the entry (short-lived connect + tool listing) without restarting the
+  running server; failures report the stage (`connect` / `list`) and the cleanup result.
+- **Reconnect** replaces the live instance and resets its reconnect budget.
+- **Tools** reads the live `mcp__<server>__<tool>` schemas from the Host tool registry. For an
+  offline server, run a connection test to discover the tool names it advertises.
+- The toggle switches a server's durable `enabled` intent; disabling unmounts the instance and keeps
+  the entry. Servers registered by other plugins are marked **Plugin**, and cannot be edited or
+  deleted here — the owning plugin's lifecycle owns them.
+
+### Plugins
+
+The **Plugins** tab shows the Host's point-in-time inventory: bundles sorted with their declared
+rows, plus global plugin rows. Toggle a bundle to add or remove it from the profile's bundle
+selection; toggle an addressable row to write its `disabled` switch to the profile patch. Results
+report `applied`, `restart-required`, `overridden`, or `failed`. Rows the plugin manager marks
+read-only (its own management rows and rows the profile cannot address) show a disabled switch and a
+read-only reason. **Open built-in Plugins page** jumps to the full management page for install,
+update, and remove operations.
+
+### MCP market
+
+The default source is the ModelScope MCP plaza (`https://modelscope.cn/mcp`), whose public OpenAPI
+this plugin proxies through the Host. Search, inspect, and install; the install dialog fills the
+server name and any environment variables or headers the entry declares, then saves the entry and
+reports it in the MCP tab.
+
+- A ModelScope access token is **optional** and only needed to read private entries or to host a
+  plaza service that has no static install command. The token is passed per request from the page,
+  used for that request, and never persisted to disk; the page keeps it in memory for the current
+  browser session while you use the market tab.
+- Entries whose detail publishes a `server_config` install directly (stdio `npx`/`node` commands or
+  a remote URL). SSE-only entries are refused with an explanation, because the DSH MCP client
+  supports `stdio` and `streamable-http` but not SSE. Hosted entries without a static config are
+  deployed to the caller's ModelScope account with `transport_type: streamable_http`, and the
+  returned endpoint is added as a `streamable-http` server. A deploy usually finishes within about
+  two minutes; the dialog stays busy until the Host answers.
+- **Local index**: place a `market.json` in `<DSH home>/dsh-mcp-manager/market.json` to add a
+  private or team catalog. The schema is documented in [docs/MARKET.md](docs/MARKET.md).
+- **Curated fallback**: a small offline list (AMap, Baidu Maps, 12306, DingTalk, Alibaba Cloud Ops,
+  AntV charts, ModelScope's official entry) keeps the tab useful when the remote market is
+  unreachable. `uvx` entries need a local `uv` installation.
+
+### Configuration editor
+
+The **Configuration** tab renders the effective `servers` mapping as YAML and saves through the
+Host configuration editor. It accepts YAML or JSON (a document whose root is the server map is also
+accepted), validates every entry on the Host, and refuses stale writes with the current revision.
+This is the same settings namespace (`mcp-manager`) the built-in configuration forms use; a
+save writes the profile patch, not a plugin-private file.
+
+## Security and data flow
+
+- The panel talks to the Host over the same authenticated same-origin `/api` session the Web shell
+  uses; the Host registers the routes through the connection service, so an unauthenticated request
+  is refused before it reaches the handlers.
+- Market requests are made by the Host process to the market's public endpoints. No browser
+  cross-origin access is needed, and no market data is written to disk except what the user saves
+  as an MCP entry.
+- A ModelScope token typed into the page travels only to the Host for that one market request. The
+  plugin never logs request bodies, never persists the token to disk (the page keeps it in memory
+  for the current browser session), and does not read it back.
+- MCP server configuration may contain plaintext values if the user types them. Prefer the
+  `${credential:NAME}` template so secrets stay in the credentials provider.
+
+## Known limitations
+
+- The panel is a Web surface; it renders nothing on non-Web DSH surfaces.
+- MCP status comes from the shipped manager, which has no OAuth flow: an authorization challenge is
+  an ordinary connection failure, and there is no interactive sign-in.
+- Reconnection and probing are manager operations; a server with unconfirmed transport cleanup
+  cannot be replaced or probed until the Host restarts, so those actions are disabled and the panel
+  shows the restart requirement.
+- Deleting a server that a lower composition layer provides only disables it in the user layer; the
+  panel reports that in a toast because the inherited entry cannot be removed from here.
+- Form saves send the configuration revision captured when the dialog opened, so an edit made
+  elsewhere is refused with a notice instead of being silently overwritten; the captured revision is
+  refreshed after a conflict so a retry can succeed. The configuration tab preserves an unsaved
+  draft while you switch tabs or panels in the browser session. Leaving the panel still closes an
+  open Add/Edit dialog and discards form values that were never saved.
+- Diagnostic text returned by the Host (MCP client errors, plugin diagnostics, market failures) is
+  shown verbatim and stays in the language the Host produced, usually English.
+- Plugin toggles are limited to what the profile can address. Managed rows without a unique patch
+  target are read-only, and many changes require a restart to take effect.
+- The configuration editor implements a deliberately small YAML subset (block mappings, block
+  sequences, flow collections, quoted/plain scalars, comments). Anchors, tags, multi-document
+  streams, and block scalars are rejected with a line-numbered error instead of being misread.
+- ModelScope limits `page_number × page_size` to 100 on its MCP search API; the market tab stops
+  paging at that browse window and shows a hint to use search for precise results.
+- The market integrates ModelScope only. Other domestic hubs were evaluated and left out on
+  licensing, API-stability, or trust grounds; the reasons are listed in
+  [docs/MARKET.md](docs/MARKET.md#sources-evaluated-and-not-integrated).
+- Market entries are third-party content. Review the provider's documentation, license, and
+  required credentials before installing.
+
+## Development
+
+```bash
+npm test          # unit tests: host routes (fake Host services), market adapters (stub fetch),
+                  # YAML subset, entry normalization, client module via vm
+npm run check     # node --check + manifest/resource validation + tests
+```
+
+Layout:
+
+| Path | Role |
+|---|---|
+| `index.js` | Host plugin: registers the JSON API through `ctx.connection.fetch` |
+| `client.js` | Browser artifact: sidebar entry + management page (`window.__ModuleLoader__`) |
+| `lib/routes.js` | JSON API handlers and route registration |
+| `lib/state.js` | MCP fleet/config projection and settings writes |
+| `lib/plugins.js` | Plugin inventory projection and enablement changes |
+| `lib/market.js` | Market source registry, normalization, local index, install entries |
+| `lib/modelscope.js` | ModelScope OpenAPI adapter (search, detail, deploy) |
+| `lib/yaml.js` | Dependency-free YAML subset for the configuration editor |
+| `lib/entries.js` | Server entry normalization and configuration diffs |
+| `lib/tools.js` | Live MCP tool schema projection from `ctx.tools` |
+| `scripts/validate.mjs` | Static manifest/resource checks |
+| `tests/` | Unit tests (`node --test`) |
+
+No runtime dependencies. The Host half imports Node built-ins and local modules only; the browser
+half imports React from the shell's module table and no Harness Client package.
+
+## Repository topics
+
+Set these GitHub topics on the repository so the plugin is discoverable with other DSH plugins:
+
+`dsh` · `dsh-plugin` · `deepseek-harness`
+
+(The same identifiers are listed in `package.json` `keywords`.)
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
