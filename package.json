@@ -1,8 +1,11 @@
 {
-  "name": "dsh-mcp-manager",
+  "name": "@crazynet/dsh-mcp-manager",
   "version": "0.1.0",
   "description": "Unified MCP and plugin manager for DeepSeek Harness: a sidebar console to add, edit, enable, test, and reconnect MCP servers, browse the MCP tools each server provides, inspect every active plugin, and install MCP servers from the domestic open-source ModelScope MCP plaza plus a private local index and curated fallback.",
   "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "author": {
     "name": "Zmang-Tech",
     "url": "https://github.com/Zmang-Tech"

@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-mcp-manager',
+  id: '@crazynet/dsh-mcp-manager',
   factory(require) {
     'use strict'
     const React = require('react')
@@ -2656,7 +2656,7 @@ window.__ModuleLoader__.load({
           try {
             const navigation = typeof ctx.get === 'function' ? ctx.get('pluginNavigation') : undefined
             if (navigation !== undefined && navigation !== null && typeof navigation.openBundle === 'function') {
-              navigation.openBundle('dsh-mcp-manager')
+              navigation.openBundle('@crazynet/dsh-mcp-manager')
               return true
             }
           } catch (error) {

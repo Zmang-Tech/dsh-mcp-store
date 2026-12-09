@@ -41,19 +41,27 @@ MCP 服务）。只有两个服务是必需的：注册 JSON 路由的 Web 连�
 
 ## 安装
 
-### 从插件页面安装
+### 从 npm 安装
 
-打开 **设置 → 插件**，选择 **添加插件**，指向本目录（本地目录安装），或在发布后填写包名
-`dsh-mcp-manager`。插件列表出现 `dsh-mcp-manager` 组合包行，侧边栏出现 **MCP 管理器** 入口。
+已发布的包名是 **`@crazynet/dsh-mcp-manager`**
+（<https://www.npmjs.com/package/@crazynet/dsh-mcp-manager>）。npm 上未加 scope 的
+`dsh-mcp-manager` 属于另一个不相关的 DSH 插件，因此本仓库固定使用 `@crazynet` scope 发布。
+
+打开 **设置 → 插件**，选择 **添加插件**，填写 `@crazynet/dsh-mcp-manager`（或固定精确版本
+`@crazynet/dsh-mcp-manager@0.1.0`）。插件列表会出现 `@crazynet/dsh-mcp-manager` 组合包行，页面
+重新加载后侧边栏出现 **MCP 管理器** 入口。
+
+### 从本地目录安装
+
+选择 **添加插件** 并指向本目录（本地目录安装），或用 DSH 插件管理器安装本目录
+（`install_bundle` 指向本包目录），然后刷新页面。`package.json` 中的 `dsh.client` 声明会让 Web
+壳加载 `client.js`，不需要额外构建步骤。
 
 ### 开发调试
 
 ```bash
 npm run check   # 语法、清单/资源校验、单元测试
 ```
-
-用 DSH 插件管理器安装本目录（`install_bundle` 指向本包目录），然后刷新页面。`package.json` 中的
-`dsh.client` 声明会让 Web 壳加载 `client.js`，不需要额外构建步骤。
 
 ## 使用说明
 

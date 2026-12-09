@@ -32,7 +32,9 @@ function check(condition, message) {
 }
 
 const manifest = JSON.parse(read('package.json'))
-check(manifest.name === 'dsh-mcp-manager', 'package name must be "dsh-mcp-manager"')
+const PACKAGE_NAME = '@crazynet/dsh-mcp-manager'
+check(manifest.name === PACKAGE_NAME, `package name must be "${PACKAGE_NAME}"`)
+check(manifest.publishConfig?.access === 'public', 'publishConfig.access must stay public')
 check(typeof manifest.version === 'string' && /^\d+\.\d+\.\d+/.test(manifest.version), 'package version must be semver')
 check(manifest.license === 'Apache-2.0', 'license must stay Apache-2.0 to match LICENSE')
 check(manifest.type === 'module', 'package must be an ES module')
@@ -56,7 +58,7 @@ for (const required of ['index.js', 'client.js', 'lib', 'locale/*.json', 'docs',
 
 const patch = read('cordis.patch.yml')
 check(/-\s*insert:/.test(patch), 'cordis.patch.yml must insert a row')
-check(/name:\s*dsh-mcp-manager\s*$/m.test(patch), 'cordis.patch.yml must mount the dsh-mcp-manager package')
+check(new RegExp(`name:\\s*'?${PACKAGE_NAME.replace(/[/@]/g, character => `\\${character}`)}'?\\s*$`, 'm').test(patch), `cordis.patch.yml must mount ${PACKAGE_NAME}`)
 check(!/disabled:\s*true/.test(patch), 'the bundle row must stay enabled')
 
 const server = read('index.js')
@@ -66,7 +68,7 @@ check(/export function apply\(/.test(server), 'index.js must export apply()')
 
 const client = read('client.js')
 check(client.startsWith('window.__ModuleLoader__.load({'), 'client.js must register through window.__ModuleLoader__')
-check(/id: 'dsh-mcp-manager'/.test(client), 'client.js module id must be the package name')
+check(client.includes(`id: '${PACKAGE_NAME}'`), 'client.js module id must be the package name')
 check(/sidebar\.panellist/.test(client), 'client.js must register the sidebar panel entry')
 check(/name: 'main'/.test(client), 'client.js must register the main panel component')
 check(/__test:/.test(client), 'client.js must expose the __test surface used by the unit tests')

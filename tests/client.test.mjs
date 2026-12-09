@@ -75,7 +75,7 @@ function makeLocalize(module) {
 
 test('client module id, registration target, and dictionary parity', () => {
   const { module, id } = loadModule()
-  assert.equal(id, 'dsh-mcp-manager')
+  assert.equal(id, '@crazynet/dsh-mcp-manager')
   assert.equal(module.__test.PANEL_ID, 'mcp-manager')
   assert.equal(module.__test.NS, 'mcpManager')
   assert.ok(Array.isArray(module.inject))

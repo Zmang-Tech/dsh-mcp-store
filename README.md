@@ -44,21 +44,30 @@ tool registry — and both are present in the standard Web and Desktop bundles.
 
 ## Install
 
-### From the Plugins page
+### From npm
 
-Open **Settings → Plugins**, choose **Add plugin**, and point it at this directory (local folder
-install) or, once published, at the package name `dsh-mcp-manager`. The bundle row
-`dsh-mcp-manager` appears in the plugin list, and the **MCP manager** entry appears in the sidebar.
+The published package is **`@crazynet/dsh-mcp-manager`**
+(<https://www.npmjs.com/package/@crazynet/dsh-mcp-manager>). The unscoped npm name
+`dsh-mcp-manager` belongs to an unrelated DSH plugin, so this repository always publishes under the
+`@crazynet` scope.
+
+Open **Settings → Plugins**, choose **Add plugin**, and enter `@crazynet/dsh-mcp-manager` (or pin
+the exact version, `@crazynet/dsh-mcp-manager@0.1.0`). The bundle row `@crazynet/dsh-mcp-manager`
+appears in the plugin list, and the **MCP manager** entry appears in the sidebar after the page
+reloads.
+
+### From a local folder
+
+Point **Add plugin** at this directory instead (local folder install), or install the linked
+directory with the DSH plugin manager (`install_bundle` with this package directory), then reload
+the page. The `dsh.client` declaration in `package.json` makes the Web shell load `client.js`; no
+separate build step is required.
 
 ### While developing
 
 ```bash
 npm run check   # syntax, manifest/resources validation, unit tests
 ```
-
-Install the linked directory with the DSH plugin manager (`install_bundle` with this package
-directory), then reload the page. The `dsh.client` declaration in `package.json` makes the Web shell
-load `client.js`; no separate build step is required.
 
 ## Using it
 

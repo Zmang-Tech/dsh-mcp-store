@@ -4,6 +4,10 @@
 
 First release.
 
+- Published as `@crazynet/dsh-mcp-manager` on npm; the unscoped `dsh-mcp-manager` name is used by
+  an unrelated project, so the scoped name identifies this plugin.
+- CI on every push/PR and a GitHub Release workflow that attaches
+  `dsh-mcp-manager-v<version>.zip` on `v*` tags.
 - Sidebar console with four tabs: MCP servers, plugins, MCP market, and configuration.
 - MCP fleet view over the shipped `@deepseek-ai/dsh-mcp-manager`: live status, per-server tool
   schemas read from the Host tool registry, add/edit/enable/disable/delete forms, connection test
