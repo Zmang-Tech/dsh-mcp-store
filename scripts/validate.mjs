@@ -1,5 +1,5 @@
 /**
- * Static checks for the dsh-mcp-manager package.
+ * Static checks for the dsh-mcp-store package.
  *
  * Run with `node scripts/validate.mjs`. It verifies the manifest contract the
  * DSH plugin manager and client module loader rely on, the bilingual resources,
@@ -32,7 +32,7 @@ function check(condition, message) {
 }
 
 const manifest = JSON.parse(read('package.json'))
-const PACKAGE_NAME = '@crazynet/dsh-mcp-manager'
+const PACKAGE_NAME = 'dsh-mcp-store'
 check(manifest.name === PACKAGE_NAME, `package name must be "${PACKAGE_NAME}"`)
 check(manifest.publishConfig?.access === 'public', 'publishConfig.access must stay public')
 check(typeof manifest.version === 'string' && /^\d+\.\d+\.\d+/.test(manifest.version), 'package version must be semver')
@@ -62,7 +62,7 @@ check(new RegExp(`name:\\s*'?${PACKAGE_NAME.replace(/[/@]/g, character => `\\${c
 check(!/disabled:\s*true/.test(patch), 'the bundle row must stay enabled')
 
 const server = read('index.js')
-check(/export const name = 'dsh-mcp-manager'/.test(server), 'index.js must export the plugin name')
+check(/export const name = 'dsh-mcp-store'/.test(server), 'index.js must export the plugin name')
 check(/export const inject = \[/.test(server), 'index.js must declare required services')
 check(/export function apply\(/.test(server), 'index.js must export apply()')
 

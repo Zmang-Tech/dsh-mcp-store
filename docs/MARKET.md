@@ -11,7 +11,7 @@ a source without browser headers still works.
 | Source id | Name | Kind | Notes |
 |---|---|---|---|
 | `modelscope` | ModelScope MCP plaza (魔搭 MCP 广场) | remote OpenAPI | Default; Alibaba's open-source model community; public plaza at <https://modelscope.cn/mcp>. |
-| `local` | Local index | file | A private/team catalog read from `<DSH home>/dsh-mcp-manager/market.json`. |
+| `local` | Local index | file | A private/team catalog read from `<DSH home>/dsh-mcp-store/market.json`. |
 | `curated` | Curated fallback | bundled | A small offline list of popular Chinese MCP servers. |
 
 When the remote source cannot be reached, the search answer is marked `degraded` and the tab shows
@@ -78,8 +78,8 @@ and required environment variables. Provider details can change; the install for
 
 ## Local index
 
-Place `market.json` at `<DSH home>/dsh-mcp-manager/market.json` (on Windows Desktop usually
-`C:\Users\<user>\.dsh\dsh-mcp-manager\market.json`). The file is read on every search, so edits take
+Place `market.json` at `<DSH home>/dsh-mcp-store/market.json` (on Windows Desktop usually
+`C:\Users\<user>\.dsh\dsh-mcp-store\market.json`). The file is read on every search, so edits take
 effect without restarting the Host.
 
 ```json

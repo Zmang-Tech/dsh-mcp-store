@@ -1,7 +1,7 @@
 {
-  "name": "@crazynet/dsh-mcp-manager",
+  "name": "dsh-mcp-store",
   "version": "0.1.0",
-  "description": "Unified MCP and plugin manager for DeepSeek Harness: a sidebar console to add, edit, enable, test, and reconnect MCP servers, browse the MCP tools each server provides, inspect every active plugin, and install MCP servers from the domestic open-source ModelScope MCP plaza plus a private local index and curated fallback.",
+  "description": "MCP Store for DeepSeek Harness: a sidebar console to add, edit, enable, test, and reconnect MCP servers, browse the MCP tools each server provides, inspect every active plugin, and install MCP servers from the domestic open-source ModelScope MCP plaza plus a private local index and curated fallback.",
   "license": "Apache-2.0",
   "publishConfig": {
     "access": "public"
@@ -13,19 +13,20 @@
   "type": "module",
   "main": "index.js",
   "icon": "./icon.svg",
-  "homepage": "https://github.com/Zmang-Tech/dsh-mcp-manager#readme",
+  "homepage": "https://github.com/Zmang-Tech/dsh-mcp-store#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Zmang-Tech/dsh-mcp-manager.git"
+    "url": "git+https://github.com/Zmang-Tech/dsh-mcp-store.git"
   },
   "bugs": {
-    "url": "https://github.com/Zmang-Tech/dsh-mcp-manager/issues"
+    "url": "https://github.com/Zmang-Tech/dsh-mcp-store/issues"
   },
   "keywords": [
     "dsh",
     "dsh-plugin",
     "deepseek-harness",
     "mcp",
+    "mcp-store",
     "mcp-manager",
     "model-context-protocol",
     "mcp-market",

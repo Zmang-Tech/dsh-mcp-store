@@ -1,5 +1,5 @@
 /**
- * dsh-mcp-manager — Host half.
+ * dsh-mcp-store — Host half.
  *
  * Serves the JSON API behind the sidebar console: a unified view of the
  * shipped MCP server fleet (`ctx.mcpManager`), the profile's plugin inventory
@@ -15,7 +15,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { createHandlers, registerRoutes } from './lib/routes.js'
 
-export const name = 'dsh-mcp-manager'
+export const name = 'dsh-mcp-store'
 
 /**
  * Required Host services: `connection` registers the browser-facing JSON
@@ -41,12 +41,12 @@ function readVersion() {
 function resolveDataDirectory(ctx) {
   try {
     const homePath = ctx.get('dshHomePath')
-    if (typeof homePath === 'function') return homePath('dsh-mcp-manager')
+    if (typeof homePath === 'function') return homePath('dsh-mcp-store')
   } catch {
     // fall through to the environment
   }
   const home = process.env.DSH_HOME?.trim() || path.join(os.homedir(), '.dsh')
-  return path.join(home, 'dsh-mcp-manager')
+  return path.join(home, 'dsh-mcp-store')
 }
 
 /** Bind a logger level, tolerating a missing logger. */
@@ -68,9 +68,9 @@ export function apply(ctx) {
   try {
     fs.mkdirSync(dataDirectory, { recursive: true })
   } catch (error) {
-    logger.warn(`[dsh-mcp-manager] cannot create data directory ${dataDirectory}: ${error instanceof Error ? error.message : String(error)}`)
+    logger.warn(`[dsh-mcp-store] cannot create data directory ${dataDirectory}: ${error instanceof Error ? error.message : String(error)}`)
   }
   const handlers = createHandlers({ ctx, dataDirectory, logger, version })
   registerRoutes(ctx, handlers, logger)
-  logger.info(`[dsh-mcp-manager] host ready (v${version}, data: ${dataDirectory})`)
+  logger.info(`[dsh-mcp-store] host ready (v${version}, data: ${dataDirectory})`)
 }

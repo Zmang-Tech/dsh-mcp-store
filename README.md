@@ -1,11 +1,11 @@
-# dsh-mcp-manager
+# dsh-mcp-store
 
-[![CI](https://github.com/Zmang-Tech/dsh-mcp-manager/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/Zmang-Tech/dsh-mcp-manager/actions/workflows/ci.yml)
+[![CI](https://github.com/Zmang-Tech/dsh-mcp-store/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/Zmang-Tech/dsh-mcp-store/actions/workflows/ci.yml)
 
-Unified MCP and plugin manager for **DeepSeek Harness (DSH)** — a sidebar console that manages the
-Host's MCP server fleet and plugin inventory in one place, and installs MCP servers from the Chinese
-open-source **ModelScope MCP plaza** (with a private local index and an offline curated list as
-additional sources).
+MCP Store is a unified MCP and plugin manager for **DeepSeek Harness (DSH)** — a sidebar console
+that manages the Host's MCP server fleet and plugin inventory in one place, and installs MCP servers
+from the Chinese open-source **ModelScope MCP plaza** (with a private local index and an offline
+curated list as additional sources).
 
 English | [中文](README.zh.md)
 
@@ -13,7 +13,7 @@ English | [中文](README.zh.md)
 
 ## What it does
 
-The plugin adds an **MCP manager** entry to the Web sidebar. Its page has four tabs:
+The plugin adds an **MCP Store** entry to the Web sidebar. Its page has four tabs:
 
 | Tab | What you can do |
 |---|---|
@@ -46,15 +46,12 @@ tool registry — and both are present in the standard Web and Desktop bundles.
 
 ### From npm
 
-The published package is **`@crazynet/dsh-mcp-manager`**
-(<https://www.npmjs.com/package/@crazynet/dsh-mcp-manager>). The unscoped npm name
-`dsh-mcp-manager` belongs to an unrelated DSH plugin, so this repository always publishes under the
-`@crazynet` scope.
+The published package is **`dsh-mcp-store`**
+(<https://www.npmjs.com/package/dsh-mcp-store>).
 
-Open **Settings → Plugins**, choose **Add plugin**, and enter `@crazynet/dsh-mcp-manager` (or pin
-the exact version, `@crazynet/dsh-mcp-manager@0.1.0`). The bundle row `@crazynet/dsh-mcp-manager`
-appears in the plugin list, and the **MCP manager** entry appears in the sidebar after the page
-reloads.
+Open **Settings → Plugins**, choose **Add plugin**, and enter `dsh-mcp-store` (or pin the exact
+version, `dsh-mcp-store@0.1.0`). The bundle row `dsh-mcp-store` appears in the plugin list, and the
+**MCP Store** entry appears in the sidebar after the page reloads.
 
 ### From a local folder
 
@@ -115,7 +112,7 @@ reports it in the MCP tab.
   deployed to the caller's ModelScope account with `transport_type: streamable_http`, and the
   returned endpoint is added as a `streamable-http` server. A deploy usually finishes within about
   two minutes; the dialog stays busy until the Host answers.
-- **Local index**: place a `market.json` in `<DSH home>/dsh-mcp-manager/market.json` to add a
+- **Local index**: place a `market.json` in `<DSH home>/dsh-mcp-store/market.json` to add a
   private or team catalog. The schema is documented in [docs/MARKET.md](docs/MARKET.md).
 - **Curated fallback**: a small offline list (AMap, Baidu Maps, 12306, DingTalk, Alibaba Cloud Ops,
   AntV charts, ModelScope's official entry) keeps the tab useful when the remote market is
@@ -179,11 +176,11 @@ save writes the profile patch, not a plugin-private file.
 npm test          # unit tests: host routes (fake Host services), market adapters (stub fetch),
                   # YAML subset, entry normalization, client module via vm
 npm run check     # node --check + manifest/resource validation + tests
-python3 scripts/build_zip.py   # dist/dsh-mcp-manager-v<version>.zip with POSIX entry paths
+python3 scripts/build_zip.py   # dist/dsh-mcp-store-v<version>.zip with POSIX entry paths
 ```
 
 CI runs `npm run check` and builds the release zip on every push and pull request. Pushing a tag
-`v<version>` publishes a GitHub release whose asset is `dsh-mcp-manager-v<version>.zip`.
+`v<version>` publishes a GitHub release whose asset is `dsh-mcp-store-v<version>.zip`.
 
 Layout:
 
@@ -208,7 +205,7 @@ half imports React from the shell's module table and no Harness Client package.
 
 ## Repository topics
 
-GitHub topics: `dsh` · `dsh-plugin` · `deepseek-harness` · `mcp` · `mcp-manager` · `mcp-market` ·
+GitHub topics: `dsh` · `dsh-plugin` · `deepseek-harness` · `mcp` · `mcp-store` · `mcp-manager` · `mcp-market` ·
 `model-context-protocol` · `modelscope`.
 
 (The same identifiers are listed in `package.json` `keywords`.)

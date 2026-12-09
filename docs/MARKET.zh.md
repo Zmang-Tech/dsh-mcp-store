@@ -10,7 +10,7 @@
 | 来源 id | 名称 | 类型 | 说明 |
 |---|---|---|---|
 | `modelscope` | 魔搭 MCP 广场 | 远程 OpenAPI | 默认来源；阿里开源模型社区，广场地址 <https://modelscope.cn/mcp>。 |
-| `local` | 本地索引 | 文件 | 从 `<DSH 主目录>/dsh-mcp-manager/market.json` 读取的私有/团队目录。 |
+| `local` | 本地索引 | 文件 | 从 `<DSH 主目录>/dsh-mcp-store/market.json` 读取的私有/团队目录。 |
 | `curated` | 内置精选 | 内置 | 少量常用国内 MCP 服务的离线列表。 |
 
 远程来源不可达时，搜索应答会标记 `degraded`，页面在显示错误信息的同时展示内置精选结果，而不是
@@ -71,8 +71,8 @@ CloudOps、AntV 图表、魔搭官方入口），包含包名与所需环境变�
 
 ## 本地索引
 
-在 `<DSH 主目录>/dsh-mcp-manager/market.json` 放置 `market.json`（Windows 桌面通常为
-`C:\Users\<用户>\.dsh\dsh-mcp-manager\market.json`）。每次搜索都会重新读取，编辑后无需重启 Host。
+在 `<DSH 主目录>/dsh-mcp-store/market.json` 放置 `market.json`（Windows 桌面通常为
+`C:\Users\<用户>\.dsh\dsh-mcp-store\market.json`）。每次搜索都会重新读取，编辑后无需重启 Host。
 
 ```json
 {

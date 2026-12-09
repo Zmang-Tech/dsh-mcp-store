@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the uploadable plugin zip with POSIX paths and regular-file modes.
 
-The release artifact is named ``dist/dsh-mcp-manager-v<version>.zip`` and
-expands to a single package root ``dsh-mcp-manager-<version>/`` containing the
+The release artifact is named ``dist/dsh-mcp-store-v<version>.zip`` and
+expands to a single package root ``dsh-mcp-store-<version>/`` containing the
 same files npm packages (``package.json`` ``files``) plus the bilingual docs.
 Windows' Compress-Archive writes backslash entry names, which DSH and plugin
 markets reject as unsafe paths, so this builder always writes ``/`` names,
@@ -17,8 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VERSION = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
-FOLDER = f"dsh-mcp-manager-{VERSION}"
-OUTPUT = ROOT / "dist" / f"dsh-mcp-manager-v{VERSION}.zip"
+FOLDER = f"dsh-mcp-store-{VERSION}"
+OUTPUT = ROOT / "dist" / f"dsh-mcp-store-v{VERSION}.zip"
 
 ROOT_FILES = [
     "index.js",

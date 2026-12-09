@@ -1,10 +1,10 @@
-# dsh-mcp-manager
+# dsh-mcp-store
 
-[![CI](https://github.com/Zmang-Tech/dsh-mcp-manager/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/Zmang-Tech/dsh-mcp-manager/actions/workflows/ci.yml)
+[![CI](https://github.com/Zmang-Tech/dsh-mcp-store/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/Zmang-Tech/dsh-mcp-store/actions/workflows/ci.yml)
 
-**DeepSeek Harness（DSH）** 的统一 MCP 与插件管理器：在侧边栏用一个控制台管理 Host 上的 MCP
-服务与插件清单，并可从国内开源 **魔搭（ModelScope）MCP 广场**安装 MCP 服务（另含私有本地索引与
-离线内置精选来源）。
+MCP 商店是 **DeepSeek Harness（DSH）** 的统一 MCP 与插件管理器：在侧边栏用一个控制台管理 Host
+上的 MCP 服务与插件清单，并可从国内开源 **魔搭（ModelScope）MCP 广场**安装 MCP 服务（另含私有
+本地索引与离线内置精选来源）。
 
 [English](README.md) | 中文
 
@@ -12,7 +12,7 @@
 
 ## 功能
 
-插件会在 Web 侧边栏新增 **MCP 管理器** 入口，页面包含四个标签页：
+插件会在 Web 侧边栏新增 **MCP 商店** 入口，页面包含四个标签页：
 
 | 标签页 | 能力 |
 |---|---|
@@ -43,13 +43,12 @@ MCP 服务）。只有两个服务是必需的：注册 JSON 路由的 Web 连�
 
 ### 从 npm 安装
 
-已发布的包名是 **`@crazynet/dsh-mcp-manager`**
-（<https://www.npmjs.com/package/@crazynet/dsh-mcp-manager>）。npm 上未加 scope 的
-`dsh-mcp-manager` 属于另一个不相关的 DSH 插件，因此本仓库固定使用 `@crazynet` scope 发布。
+已发布的包名是 **`dsh-mcp-store`**
+（<https://www.npmjs.com/package/dsh-mcp-store>）。
 
-打开 **设置 → 插件**，选择 **添加插件**，填写 `@crazynet/dsh-mcp-manager`（或固定精确版本
-`@crazynet/dsh-mcp-manager@0.1.0`）。插件列表会出现 `@crazynet/dsh-mcp-manager` 组合包行，页面
-重新加载后侧边栏出现 **MCP 管理器** 入口。
+打开 **设置 → 插件**，选择 **添加插件**，填写 `dsh-mcp-store`（或固定精确版本
+`dsh-mcp-store@0.1.0`）。插件列表会出现 `dsh-mcp-store` 组合包行，页面重新加载后侧边栏出现
+**MCP 商店** 入口。
 
 ### 从本地目录安装
 
@@ -99,7 +98,7 @@ npm run check   # 语法、清单/资源校验、单元测试
   的条目会被拒绝并说明原因：DSH 的 MCP 客户端支持 `stdio` 与 `streamable-http`，不支持 SSE。
   没有静态配置的托管条目会以 `transport_type: streamable_http` 部署到调用者的魔搭账号，并把返回
   端点作为 `streamable-http` 服务加入配置；部署通常在两分钟内完成，期间对话框保持忙碌。
-- **本地索引**：在 `<DSH 主目录>/dsh-mcp-manager/market.json` 放置 `market.json` 即可添加私有或团队
+- **本地索引**：在 `<DSH 主目录>/dsh-mcp-store/market.json` 放置 `market.json` 即可添加私有或团队
   MCP 目录，格式见 [docs/MARKET.zh.md](docs/MARKET.zh.md)。
 - **内置精选**：离线小列表（高德地图、百度地图、12306、钉钉、阿里云 CloudOps、AntV 图表、魔搭官方
   入口）在远程市场不可达时保持可用；`uvx` 条目需要本机安装 `uv`。
@@ -147,11 +146,11 @@ JSON（根就是服务映射的文档也可接受）；Host 会校验每个条�
 npm test          # 单元测试：Host 路由（模拟 Host 服务）、市场适配器（stub fetch）、
                   # YAML 子集、条目归一化、客户端模块（vm）
 npm run check     # node --check + 清单/资源校验 + 测试
-python3 scripts/build_zip.py   # dist/dsh-mcp-manager-v<版本>.zip（POSIX 路径的发布包）
+python3 scripts/build_zip.py   # dist/dsh-mcp-store-v<版本>.zip（POSIX 路径的发布包）
 ```
 
 CI 会在每次 push 与 pull request 时运行 `npm run check` 并构建发布 zip；推送 `v<版本>` 标签会创建
-GitHub Release，附件为 `dsh-mcp-manager-v<版本>.zip`。
+GitHub Release，附件为 `dsh-mcp-store-v<版本>.zip`。
 
 目录结构：
 
@@ -176,7 +175,7 @@ GitHub Release，附件为 `dsh-mcp-manager-v<版本>.zip`。
 
 ## 仓库标签
 
-GitHub topics：`dsh` · `dsh-plugin` · `deepseek-harness` · `mcp` · `mcp-manager` · `mcp-market` ·
+GitHub topics：`dsh` · `dsh-plugin` · `deepseek-harness` · `mcp` · `mcp-store` · `mcp-manager` · `mcp-market` ·
 `model-context-protocol` · `modelscope`。
 
 （同样的标识也列在 `package.json` 的 `keywords` 中。）

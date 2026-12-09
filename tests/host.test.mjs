@@ -94,13 +94,13 @@ function createFakeRuntime() {
   const pluginManager = {
     async listPlugins() {
       return [
-        { entryId: 'dsh-mcp-manager', moduleName: 'dsh-mcp-manager', enabled: true, fiberPhase: 'active', patchId: 'dsh-mcp-manager', meta: { title: { zh: 'MCP 管理器', en: 'MCP manager' } } },
+        { entryId: 'dsh-mcp-store', moduleName: 'dsh-mcp-store', enabled: true, fiberPhase: 'active', patchId: 'dsh-mcp-store', meta: { title: { zh: 'MCP 管理器', en: 'MCP manager' } } },
         { entryId: 'stray-row', moduleName: 'stray', enabled: false, fiberPhase: null, readOnlyReason: 'unaddressable' },
       ]
     },
     async listBundles() {
       return [{
-        name: 'dsh-mcp-manager',
+        name: 'dsh-mcp-store',
         version: '0.1.0',
         description: 'MCP manager',
         enabled: true,
@@ -109,7 +109,7 @@ function createFakeRuntime() {
         official: false,
         optional: false,
         removable: true,
-        rows: [{ rowId: 'dsh-mcp-manager', moduleName: 'dsh-mcp-manager', entryId: 'dsh-mcp-manager' }],
+        rows: [{ rowId: 'dsh-mcp-store', moduleName: 'dsh-mcp-store', entryId: 'dsh-mcp-store' }],
         overrides: [],
       }]
     },
@@ -178,13 +178,13 @@ async function call(handler, request) {
 
 function createRuntimeHandlers() {
   const runtime = createFakeRuntime()
-  const handlers = createHandlers({ ctx: runtime.ctx, dataDirectory: 'C:/home/dsh-mcp-manager', logger: runtime.ctx.logger, version: '0.1.0' })
+  const handlers = createHandlers({ ctx: runtime.ctx, dataDirectory: 'C:/home/dsh-mcp-store', logger: runtime.ctx.logger, version: '0.1.0' })
   return { ...runtime, handlers }
 }
 
 test('state reports servers, statuses, tools, and capabilities', async () => {
   const { handlers } = createRuntimeHandlers()
-  const { status, payload } = await call(handlers.state, new Request('http://localhost/api/mcp-manager/state'))
+  const { status, payload } = await call(handlers.state, new Request('http://localhost/api/mcp-store/state'))
   assert.equal(status, 200)
   assert.equal(payload.ok, true)
   assert.equal(payload.namespace.id, 'mcp-manager')
@@ -207,15 +207,15 @@ test('state reports servers, statuses, tools, and capabilities', async () => {
 
 test('tools routes list live MCP tools by server', async () => {
   const { handlers } = createRuntimeHandlers()
-  const all = await call(handlers.tools, new Request('http://localhost/api/mcp-manager/tools'))
+  const all = await call(handlers.tools, new Request('http://localhost/api/mcp-store/tools'))
   assert.equal(all.payload.ok, true)
   assert.equal(all.payload.tools.context7.length, 2)
   assert.equal(all.payload.tools['plugin-server'].length, 0)
-  const one = await call(handlers.tools, new Request('http://localhost/api/mcp-manager/tools?name=context7'))
+  const one = await call(handlers.tools, new Request('http://localhost/api/mcp-store/tools?name=context7'))
   assert.deepEqual(one.payload.tools.map(tool => tool.rawName), ['get-docs', 'resolve-library-id'])
-  const single = await call(handlers.tool, new Request('http://localhost/api/mcp-manager/tool?name=context7&tool=resolve-library-id'))
+  const single = await call(handlers.tool, new Request('http://localhost/api/mcp-store/tool?name=context7&tool=resolve-library-id'))
   assert.equal(single.payload.tool.name, 'mcp__context7__resolve-library-id')
-  const missing = await call(handlers.tool, new Request('http://localhost/api/mcp-manager/tool?name=context7&tool=nope'))
+  const missing = await call(handlers.tool, new Request('http://localhost/api/mcp-store/tool?name=context7&tool=nope'))
   assert.equal(missing.status, 404)
   assert.equal(missing.payload.error.code, 'unknown-tool')
 })
@@ -285,7 +285,7 @@ test('probes and restarts servers through the manager service', async () => {
 
 test('reads and writes the server configuration document', async () => {
   const { handlers } = createRuntimeHandlers()
-  const read = await call(handlers.configRead, new Request('http://localhost/api/mcp-manager/config'))
+  const read = await call(handlers.configRead, new Request('http://localhost/api/mcp-store/config'))
   assert.equal(read.payload.ok, true)
   assert.match(read.payload.yaml, /servers:/)
   assert.match(read.payload.yaml, /context7:/)
@@ -319,18 +319,18 @@ test('reads and writes the server configuration document', async () => {
 
 test('reports plugins, toggles bundles, and drops unaddressable rows', async () => {
   const { handlers } = createRuntimeHandlers()
-  const inventory = await call(handlers.plugins, new Request('http://localhost/api/mcp-manager/plugins'))
+  const inventory = await call(handlers.plugins, new Request('http://localhost/api/mcp-store/plugins'))
   assert.equal(inventory.payload.available, true)
   assert.equal(inventory.payload.plugins.length, 2)
-  assert.equal(inventory.payload.plugins[0].patchId, 'dsh-mcp-manager')
+  assert.equal(inventory.payload.plugins[0].patchId, 'dsh-mcp-store')
   assert.equal(inventory.payload.plugins[1].readOnlyReason, 'unaddressable')
-  assert.equal(inventory.payload.bundles[0].rows[0].entryId, 'dsh-mcp-manager')
+  assert.equal(inventory.payload.bundles[0].rows[0].entryId, 'dsh-mcp-store')
   assert.equal(inventory.payload.summary.active, 1)
 
-  const bundle = await call(handlers.pluginChange, jsonRequest('/api/mcp-manager/plugins', { action: 'bundle', target: 'dsh-mcp-manager', enabled: false }))
+  const bundle = await call(handlers.pluginChange, jsonRequest('/api/mcp-manager/plugins', { action: 'bundle', target: 'dsh-mcp-store', enabled: false }))
   assert.equal(bundle.payload.ok, true)
   assert.equal(bundle.payload.result.application, 'applied')
-  const row = await call(handlers.pluginChange, jsonRequest('/api/mcp-manager/plugins', { action: 'plugin', target: 'dsh-mcp-manager', enabled: true }))
+  const row = await call(handlers.pluginChange, jsonRequest('/api/mcp-manager/plugins', { action: 'plugin', target: 'dsh-mcp-store', enabled: true }))
   assert.equal(row.payload.result.application, 'restart-required')
   const invalid = await call(handlers.pluginChange, jsonRequest('/api/mcp-manager/plugins', { action: 'nope', target: 'x', enabled: true }))
   assert.equal(invalid.status, 400)
@@ -338,13 +338,13 @@ test('reports plugins, toggles bundles, and drops unaddressable rows', async () 
 
 test('lists market sources and curated market results', async () => {
   const { handlers } = createRuntimeHandlers()
-  const sources = await call(handlers.sources, new Request('http://localhost/api/mcp-manager/market/sources'))
+  const sources = await call(handlers.sources, new Request('http://localhost/api/mcp-store/market/sources'))
   assert.equal(sources.payload.ok, true)
   assert.equal(sources.payload.default, 'modelscope')
   assert.ok(sources.payload.sources.some(source => source.id === 'modelscope'))
   assert.equal(sources.payload.local.exists, false)
 
-  const curated = await call(handlers.search, new Request('http://localhost/api/mcp-manager/market/search?source=curated&q=地图'))
+  const curated = await call(handlers.search, new Request('http://localhost/api/mcp-store/market/search?source=curated&q=地图'))
   assert.equal(curated.payload.ok, true)
   assert.ok(curated.payload.items.length >= 1)
   assert.ok(curated.payload.items.every(item => item.source === 'curated'))
@@ -360,7 +360,7 @@ test('lists market sources and curated market results', async () => {
 
 test('installs a curated market entry into the MCP configuration', async () => {
   const { handlers, store } = createRuntimeHandlers()
-  const install = await call(handlers.install, jsonRequest('/api/mcp-manager/market/install', {
+  const install = await call(handlers.install, jsonRequest('/api/mcp-store/market/install', {
     source: 'curated',
     id: 'amap-maps',
     name: 'amap',
@@ -373,7 +373,7 @@ test('installs a curated market entry into the MCP configuration', async () => {
   assert.equal(store.userServers.amap.transport, 'stdio')
   assert.equal(store.userServers.amap.command, 'npx')
   assert.deepEqual(store.userServers.amap.env, { AMAP_MAPS_API_KEY: 'test-key' })
-  const notInstallable = await call(handlers.install, jsonRequest('/api/mcp-manager/market/install', { source: 'curated', id: 'modelscope-mcp' }))
+  const notInstallable = await call(handlers.install, jsonRequest('/api/mcp-store/market/install', { source: 'curated', id: 'modelscope-mcp' }))
   assert.equal(notInstallable.status, 400)
   assert.equal(notInstallable.payload.error.code, 'market-not-installable')
 })
@@ -399,7 +399,7 @@ test('searches ModelScope through the API route and degrades to curated results'
         },
       }
     }
-    const result = await call(handlers.search, new Request('http://localhost/api/mcp-manager/market/search?source=modelscope&q=route-test-maps'))
+    const result = await call(handlers.search, new Request('http://localhost/api/mcp-store/market/search?source=modelscope&q=route-test-maps'))
     assert.equal(result.payload.ok, true)
     assert.equal(result.payload.degraded, undefined)
     assert.equal(result.payload.items[0].id, '@amap/amap-maps')
@@ -408,7 +408,7 @@ test('searches ModelScope through the API route and degrades to curated results'
     globalThis.fetch = async () => {
       throw new Error('network down')
     }
-    const degraded = await call(handlers.search, new Request('http://localhost/api/mcp-manager/market/search?source=modelscope&q=degraded-test'))
+    const degraded = await call(handlers.search, new Request('http://localhost/api/mcp-store/market/search?source=modelscope&q=degraded-test'))
     assert.equal(degraded.payload.ok, true)
     assert.equal(degraded.payload.degraded, true)
     assert.ok(degraded.payload.items.length > 0)
@@ -419,7 +419,7 @@ test('searches ModelScope through the API route and degrades to curated results'
 
 test('registers every route through the connection service', () => {
   const runtime = createFakeRuntime()
-  const handlers = createHandlers({ ctx: runtime.ctx, dataDirectory: 'C:/home/dsh-mcp-manager', logger: runtime.ctx.logger, version: '0.1.0' })
+  const handlers = createHandlers({ ctx: runtime.ctx, dataDirectory: 'C:/home/dsh-mcp-store', logger: runtime.ctx.logger, version: '0.1.0' })
   const disposers = []
   runtime.ctx.effect = fn => {
     const dispose = fn()
@@ -428,8 +428,8 @@ test('registers every route through the connection service', () => {
   }
   const effect = registerRoutes(runtime.ctx, handlers, runtime.ctx.logger)
   assert.equal(runtime.routes.length, 14)
-  assert.ok(runtime.routes.some(route => route.path === '/api/mcp-manager/state'))
-  assert.ok(runtime.routes.some(route => route.path === '/api/mcp-manager/market/install'))
+  assert.ok(runtime.routes.some(route => route.path === '/api/mcp-store/state'))
+  assert.ok(runtime.routes.some(route => route.path === '/api/mcp-store/market/install'))
   assert.ok(runtime.routes.every(route => route.requestBody === 'buffered'))
   assert.ok(runtime.logs.some(line => line.includes('14/14 API routes registered')))
   assert.equal(typeof effect, 'function')

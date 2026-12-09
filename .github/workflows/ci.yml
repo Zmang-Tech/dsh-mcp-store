@@ -40,7 +40,7 @@ jobs:
       - name: Upload release zip artifact
         uses: actions/upload-artifact@v4
         with:
-          name: dsh-mcp-manager-v${{ env.VERSION }}
-          path: dist/dsh-mcp-manager-v${{ env.VERSION }}.zip
+          name: dsh-mcp-store-v${{ env.VERSION }}
+          path: dist/dsh-mcp-store-v${{ env.VERSION }}.zip
           if-no-files-found: error
           retention-days: 14

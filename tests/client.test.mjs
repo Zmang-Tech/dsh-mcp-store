@@ -75,9 +75,9 @@ function makeLocalize(module) {
 
 test('client module id, registration target, and dictionary parity', () => {
   const { module, id } = loadModule()
-  assert.equal(id, '@crazynet/dsh-mcp-manager')
-  assert.equal(module.__test.PANEL_ID, 'mcp-manager')
-  assert.equal(module.__test.NS, 'mcpManager')
+  assert.equal(id, 'dsh-mcp-store')
+  assert.equal(module.__test.PANEL_ID, 'mcp-store')
+  assert.equal(module.__test.NS, 'mcpStore')
   assert.ok(Array.isArray(module.inject))
   assert.deepEqual([...module.inject], ['slots', 'locale'])
   const zhKeys = Object.keys(module.__test.ZH).sort()
@@ -147,15 +147,15 @@ test('apply registers dictionaries, the main panel, and the sidebar entry', () =
   }
   module.apply(ctx)
   assert.equal(dictionaries.length, 1)
-  assert.equal(dictionaries[0].ns, 'mcpManager')
+  assert.equal(dictionaries[0].ns, 'mcpStore')
   assert.ok(injections.includes('main'))
   assert.ok(injections.includes('sidebar.panellist'))
   const panel = registrations.find(item => item.definition.name === 'main')
   const sidebar = registrations.find(item => item.definition.name === 'sidebar.panellist')
-  assert.equal(panel.definition.key, 'mcp-manager')
-  assert.equal(sidebar.definition.id, 'mcp-manager')
+  assert.equal(panel.definition.key, 'mcp-store')
+  assert.equal(sidebar.definition.id, 'mcp-store')
   assert.equal(typeof sidebar.definition.label, 'function')
-  assert.equal(sidebar.definition.label(), 'MCP manager')
+  assert.equal(sidebar.definition.label(), 'MCP Store')
   const iconTree = render(sidebar.component({ size: 18 }))
   assert.equal(iconTree, '')
 })
@@ -251,12 +251,12 @@ test('plugins tab renders bundles, rows, and read-only rows', () => {
     available: true,
     summary: { plugins: 2, active: 1, failed: 0, disabled: 1, bundles: 1, bundlesEnabled: 1 },
     bundles: [{
-      name: 'dsh-mcp-manager', version: '0.1.0', description: 'MCP manager bundle', enabled: true, installed: true,
-      availability: 'profile', official: false, optional: false, removable: true, rows: [{ rowId: 'dsh-mcp-manager', moduleName: 'dsh-mcp-manager', entryId: 'dsh-mcp-manager' }], overrides: [],
+      name: 'dsh-mcp-store', version: '0.1.0', description: 'MCP manager bundle', enabled: true, installed: true,
+      availability: 'profile', official: false, optional: false, removable: true, rows: [{ rowId: 'dsh-mcp-store', moduleName: 'dsh-mcp-store', entryId: 'dsh-mcp-store' }], overrides: [],
       meta: { title: { zh: 'MCP 管理器', en: 'MCP manager' } },
     }],
     plugins: [
-      { entryId: 'dsh-mcp-manager', moduleName: 'dsh-mcp-manager', enabled: true, fiberPhase: 'active', patchId: 'dsh-mcp-manager', meta: { title: { zh: 'MCP 管理器', en: 'MCP manager' } } },
+      { entryId: 'dsh-mcp-store', moduleName: 'dsh-mcp-store', enabled: true, fiberPhase: 'active', patchId: 'dsh-mcp-store', meta: { title: { zh: 'MCP 管理器', en: 'MCP manager' } } },
       { entryId: 'stray', moduleName: 'stray-plugin', enabled: false, fiberPhase: null, readOnlyReason: 'unaddressable' },
     ],
   }

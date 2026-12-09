@@ -1,17 +1,17 @@
 window.__ModuleLoader__.load({
-  id: '@crazynet/dsh-mcp-manager',
+  id: 'dsh-mcp-store',
   factory(require) {
     'use strict'
     const React = require('react')
     const h = React.createElement
     const { useState, useEffect, useCallback, useMemo, useRef } = React
 
-    const NS = 'mcpManager'
-    const PANEL_ID = 'mcp-manager'
-    const API = '/api/mcp-manager'
+    const NS = 'mcpStore'
+    const PANEL_ID = 'mcp-store'
+    const API = '/api/mcp-store'
     const POLL_MS = 4000
     const TOAST_MS = 4200
-    const DOCS_URL = 'https://github.com/Zmang-Tech/dsh-mcp-manager#readme'
+    const DOCS_URL = 'https://github.com/Zmang-Tech/dsh-mcp-store#readme'
 
     /**
      * Panel state that survives the main-slot unmount when the user switches to
@@ -22,8 +22,8 @@ window.__ModuleLoader__.load({
 
     // ── dictionaries ────────────────────────────────────────────────────────
     const ZH = {
-      'panel.label': 'MCP 管理器',
-      'app.title': 'MCP 管理器',
+      'panel.label': 'MCP 商店',
+      'app.title': 'MCP 商店',
       'app.subtitle': '统一管理 MCP 服务、插件与国内开源 MCP 市场',
       'app.refresh': '刷新',
       'app.loading': '加载中…',
@@ -267,8 +267,8 @@ window.__ModuleLoader__.load({
     }
 
     const EN = {
-      'panel.label': 'MCP manager',
-      'app.title': 'MCP manager',
+      'panel.label': 'MCP Store',
+      'app.title': 'MCP Store',
       'app.subtitle': 'Manage MCP servers, plugins, and Chinese open-source MCP markets in one place',
       'app.refresh': 'Refresh',
       'app.loading': 'Loading…',
@@ -1963,8 +1963,8 @@ window.__ModuleLoader__.load({
                 h('div', { className: 'dshmcp-row-name' }, t('market.localTitle')),
                 localInfo && localInfo.exists === true
                   ? h('div', { className: 'dshmcp-detail' }, localInfo.path || '')
-                  : h('div', { className: 'dshmcp-detail' }, t('market.localMissing', { path: localInfo && localInfo.path ? localInfo.path : '<DSH home>/dsh-mcp-manager/market.json' })),
-                h('p', { className: 'dshmcp-hint', style: { marginTop: '6px' } }, t('market.localHint', { path: localInfo && localInfo.path ? localInfo.path : '<DSH home>/dsh-mcp-manager/market.json' })),
+                  : h('div', { className: 'dshmcp-detail' }, t('market.localMissing', { path: localInfo && localInfo.path ? localInfo.path : '<DSH home>/dsh-mcp-store/market.json' })),
+                h('p', { className: 'dshmcp-hint', style: { marginTop: '6px' } }, t('market.localHint', { path: localInfo && localInfo.path ? localInfo.path : '<DSH home>/dsh-mcp-store/market.json' })),
                 h('pre', { className: 'dshmcp-pre', style: { marginTop: '6px' } }, SAMPLE_LOCAL_INDEX))))
           : null,
         loading === true ? h(Spinner, { t: t('market.loading') }) : null,
@@ -2631,7 +2631,7 @@ window.__ModuleLoader__.load({
       apply: function apply(ctx) {
         ctx.effect(function () {
           return ctx.locale.register(NS, { zh: ZH, en: EN })
-        }, 'dsh-mcp-manager: dictionaries')
+        }, 'dsh-mcp-store: dictionaries')
         const t = typeof ctx.locale.bind === 'function'
           ? ctx.locale.bind(NS)
           : function (key, params) { return translate(ZH, key, params) }
@@ -2656,7 +2656,7 @@ window.__ModuleLoader__.load({
           try {
             const navigation = typeof ctx.get === 'function' ? ctx.get('pluginNavigation') : undefined
             if (navigation !== undefined && navigation !== null && typeof navigation.openBundle === 'function') {
-              navigation.openBundle('@crazynet/dsh-mcp-manager')
+              navigation.openBundle('dsh-mcp-store')
               return true
             }
           } catch (error) {
@@ -2665,7 +2665,7 @@ window.__ModuleLoader__.load({
           return false
         }
         ctx.slots.inject('main', function () {
-          return ctx.slots.register({ name: 'main', key: PANEL_ID, locale: NS }, function McpManagerPanel() {
+          return ctx.slots.register({ name: 'main', key: PANEL_ID, locale: NS }, function McpStorePanel() {
             return h(App, { t: t, localize: localize, onOpenBuiltin: openBuiltin, onOpenDocs: openDocs })
           })
         })

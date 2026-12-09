@@ -43,11 +43,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          ASSET="dist/dsh-mcp-manager-${RELEASE_TAG}.zip"
+          ASSET="dist/dsh-mcp-store-${RELEASE_TAG}.zip"
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" "$ASSET" --clobber
           else
             gh release create "$RELEASE_TAG" "$ASSET" \
-              --title "dsh-mcp-manager ${RELEASE_TAG}" \
+              --title "dsh-mcp-store ${RELEASE_TAG}" \
               --generate-notes
           fi

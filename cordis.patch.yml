@@ -1,7 +1,7 @@
-# @crazynet/dsh-mcp-manager bundle patch: one Host row serves the JSON API used
+# dsh-mcp-store bundle patch: one Host row serves the JSON API used
 # by the sidebar console (MCP server fleet, plugin inventory, MCP market proxy).
 # `dsh.client` in package.json makes the Web app load client.js, which
 # registers the sidebar entry and its management page.
 - insert:
-    - id: dsh-mcp-manager
-      name: '@crazynet/dsh-mcp-manager'
+    - id: dsh-mcp-store
+      name: 'dsh-mcp-store'
