@@ -28,6 +28,97 @@ The management logic is not duplicated: the plugin reads and drives the shipped 
 registry (`ctx.tools`). Configuration writes use the same path-addressed settings edits the built-in
 configuration surfaces use, so unrelated or inherited servers are never restated by an edit.
 
+## Screenshots
+
+The screenshots below show the Chinese UI on the Desktop profile; the English UI uses the same
+layout with translated labels. They were captured from the 0.1.0 build, before the final
+**MCP Store** rename, so the page header still shows the working title `MCP 管理器` and the
+configuration template mentions `dsh-mcp-manager`. The current build renders **MCP Store** /
+`dsh-mcp-store` in the same places; every control and flow shown here is unchanged.
+
+### MCP servers tab
+
+![MCP servers tab: header, connected/total counters, four tabs, search and action toolbar, and the empty-state hint](docs/images/mcp-servers.png)
+
+This is the default tab and the first thing you see after opening **MCP Store** from the sidebar:
+
+- **Header** — the panel title and one-line summary, with the plugin version and active profile
+  (`v0.1.0 · desktop`). The icons at the right collapse the panel or reload its data.
+- **Status counters** — `已连接 0` (connected) and `共 0` (total) summarize the MCP fleet at a
+  glance; they update after every connect, reconnect, disable, or cleanup.
+- **Four tabs** — **MCP 服务** (MCP servers), **插件 209** (Plugins, with the addressable plugin-row
+  count), **MCP 市场** (MCP market), and **配置文件** (Configuration).
+- **Toolbar** — search by server name, command, or URL; **显示已停用** (show disabled) controls
+  whether disabled servers are listed; **配置文件编辑器** jumps to the YAML configuration tab;
+  **+ 添加 MCP** (+ Add MCP) opens the manual creation form.
+- **Empty state** — when the profile has no MCP server configured, the panel explains both ways to
+  start: add one manually with the form, or install one from the MCP market. Once servers exist,
+  this area becomes a list of server cards with transport/command or URL, live status, tool count,
+  and per-server actions (edit, test connection, reconnect, delete).
+
+### Plugins tab
+
+![Plugins tab: summary counters for plugin rows, running, failed, disabled and bundles, search, refresh, and bundle/plugin rows with status pills and toggles](docs/images/plugins.png)
+
+The **插件** tab turns the sidebar into a compact plugin-inventory console, so both MCP servers and
+the running plugin graph can be managed from one place:
+
+- **Inventory summary** — `插件行: 209` addressable rows, `运行中: 184`, `失败: 0`, `已停用: 25`,
+  and `组合包: 6/28` selected bundles in this profile. Use these counters to spot a failed or
+  disabled row without opening the built-in plugin page.
+- **Quick actions** — filter by plugin, bundle, or path; **刷新** re-reads the inventory from
+  `ctx.pluginManager`; **打开内置插件页面** opens the Host's own plugin management surface for
+  operations this panel intentionally leaves out.
+- **Bundle cards** — each row starts with the bundle name and version (for example
+  `@deepseek-ai/dsh-base v0.2.2-rc.5`), the number of plugin rows it contributes, and a switch that
+  enables or disables the bundle as a whole. Disabling a bundle is the fastest way to unload a
+  family of plugins.
+- **Plugin rows** — every declared row shows its localized name, include spec, and a status pill
+  such as **运行中** (running), **未运行** (not running), or **已停用** (disabled). Rows that are
+  owned and managed by the plugin manager are marked **只读：由插件管理器自身管理** (read-only) and
+  their switches are disabled, which prevents disabling the machinery that applies the toggles.
+  The example rows include the plugin-manager tools and service, timer, hot reload, LLM service, and
+  DeepSeek API extensions.
+
+### MCP market tab
+
+![MCP market tab: market search bar, source selector, optional ModelScope token, and result cards with tags and details buttons](docs/images/mcp-market.png)
+
+The **MCP 市场** tab is the on-demand installation path. It defaults to the domestic open-source
+ModelScope MCP plaza and keeps the profile's configuration untouched until you explicitly install:
+
+- **Search** — search the selected market by free text; the search button submits the query and the
+  result list shows the plaza entries with their display name, package identifier (for example
+  `@modelcontextprotocol/fetch` or `@amap/amap-maps`), description, and tags.
+- **Source selector** — **市场来源：魔搭 MCP 广场** chooses between the ModelScope plaza, a private
+  local JSON index, and the offline curated fallback. The same tab is where local/private market
+  entries become discoverable.
+- **Optional ModelScope token** — the collapsible token field is only needed for private details
+  and hosted deployment; browsing public entries works without it. The token stays in memory for
+  the session and is never written into the profile.
+- **Result cards** — **详情** (Details) opens the entry, showing the normalized transport/command
+  and declared environment fields before installation. Installable standard-I/O and streamable-HTTP
+  entries can be installed directly into the current profile; hosted entries that cannot be expressed
+  as a static config can be deployed through ModelScope when the token permits it.
+
+### Configuration tab
+
+![Configuration tab: settings namespace, revision, server count, target config path, and YAML editor with reload, cancel and validate-and-save actions](docs/images/configuration.png)
+
+The **配置文件** tab is the escape hatch for exact edits and bulk changes:
+
+- **Profile metadata** — **配置命名空间: mcp-manager** is the settings namespace of the shipped
+  MCP manager (not a private plugin file); **修订号** is the revision observed when the tab loaded;
+  **N 个服务** is the server count parsed from the draft; **配置文件** is the composed profile path
+  with a **复制** (copy) button.
+- **Editor** — the text area edits the `servers` mapping as YAML (JSON with a leading `{` is also
+  accepted). It ships with a header comment and a hint that server names must match
+  `[A-Za-z0-9_-]{1,32}`; the Host validates the whole map again on save.
+- **Actions** — **重新载入** (reload) re-reads the current configuration and resets the draft;
+  **取消** discards unsaved changes; **校验并保存** validates and saves through the Host
+  configuration editor, using path-addressed settings edits and revision checks. A stale revision,
+  invalid YAML, or an unsupported server entry is reported inline instead of overwriting the profile.
+
 ## Requirements
 
 - A DSH Web/Desktop profile that mounts the shipped MCP manager row (`@deepseek-ai/dsh-mcp-manager`).
