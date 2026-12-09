@@ -36,11 +36,15 @@ jobs:
       - name: Build release zip
         run: python3 scripts/build_zip.py
 
-      - name: Create GitHub release with the zip asset
+      - name: Create or update the GitHub release with the zip asset
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$RELEASE_TAG" \
-            "dist/dsh-mcp-manager-${RELEASE_TAG}.zip" \
-            --title "dsh-mcp-manager ${RELEASE_TAG}" \
-            --generate-notes
+          ASSET="dist/dsh-mcp-manager-${RELEASE_TAG}.zip"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$ASSET" --clobber
+          else
+            gh release create "$RELEASE_TAG" "$ASSET" \
+              --title "dsh-mcp-manager ${RELEASE_TAG}" \
+              --generate-notes
+          fi
