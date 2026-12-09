@@ -15,6 +15,10 @@ jobs:
   check:
     name: Check and package
     runs-on: ubuntu-latest
+    # This repository uses Git's SHA-256 object format; the runner's default
+    # git init would be SHA-1 and its fetch fails with a hash-algorithm mismatch.
+    env:
+      GIT_DEFAULT_HASH: sha256
     steps:
       - name: Checkout
         uses: actions/checkout@v4

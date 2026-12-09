@@ -17,13 +17,16 @@ jobs:
   release:
     name: Build zip and publish GitHub release
     runs-on: ubuntu-latest
+    # This repository uses Git's SHA-256 object format; the runner's default
+    # git init would be SHA-1 and its fetch fails with a hash-algorithm mismatch.
     env:
+      GIT_DEFAULT_HASH: sha256
       RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: ${{ env.RELEASE_TAG }}
+          ref: ${{ github.event.inputs.tag || github.ref_name }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
