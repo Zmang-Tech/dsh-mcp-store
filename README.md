@@ -125,7 +125,8 @@ The **配置文件** tab is the escape hatch for exact edits and bulk changes:
   The standard Web and Desktop bundles mount it as the `mcp-manager` row.
 - The profile's settings and config-editor rows (`@deepseek-ai/dsh-settings`, `@deepseek-ai/dsh-config-editor`),
   which the base bundle already provides.
-- Verified against DSH `0.2.2-rc.5` on Windows Desktop. Other surfaces may hide the sidebar entry.
+- Verified against DSH `0.3.0-rc.4` on Windows Desktop; `engines.dsh` also covers `0.2.2-rc.5`
+  through its legacy `ctx.tools.schemas()` registry method. Other surfaces may hide the sidebar entry.
 
 Missing services do not fail plugin activation for the parts this plugin *reads*: the MCP manager,
 settings, config editor, plugin manager, and tool registry are all optional and the panel reports
@@ -141,7 +142,7 @@ The published package is **`dsh-mcp-store`**
 (<https://www.npmjs.com/package/dsh-mcp-store>).
 
 Open **Settings → Plugins**, choose **Add plugin**, and enter `dsh-mcp-store` (or pin the exact
-version, `dsh-mcp-store@0.1.0`). The bundle row `dsh-mcp-store` appears in the plugin list, and the
+version, `dsh-mcp-store@0.1.1`). The bundle row `dsh-mcp-store` appears in the plugin list, and the
 **MCP Store** entry appears in the sidebar after the page reloads.
 
 ### From a local folder
@@ -170,7 +171,8 @@ npm run check   # syntax, manifest/resources validation, unit tests
 - **Test connection** probes the entry (short-lived connect + tool listing) without restarting the
   running server; failures report the stage (`connect` / `list`) and the cleanup result.
 - **Reconnect** replaces the live instance and resets its reconnect budget.
-- **Tools** reads the live `mcp__<server>__<tool>` schemas from the Host tool registry. For an
+- **Tools** reads the live `mcp__<server>__<tool>` schemas from the Host tool registry
+  (`ctx.tools.getAll()` on DSH 0.3, falling back to `ctx.tools.schemas()` on older builds). For an
   offline server, run a connection test to discover the tool names it advertises.
 - The toggle switches a server's durable `enabled` intent; disabling unmounts the instance and keeps
   the entry. Servers registered by other plugins are marked **Plugin**, and cannot be edited or

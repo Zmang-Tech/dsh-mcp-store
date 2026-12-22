@@ -121,7 +121,7 @@ function createFakeRuntime() {
     },
   }
   const tools = {
-    schemas() {
+    getAll() {
       return [
         { name: 'mcp__context7__resolve-library-id', description: 'Resolve a library id', parameters: { type: 'object', properties: { name: { type: 'string' } } } },
         { name: 'mcp__context7__get-docs', description: 'Fetch docs', parameters: { type: 'object' } },
@@ -203,6 +203,8 @@ test('state reports servers, statuses, tools, and capabilities', async () => {
   assert.equal(payload.summary.failed, 1)
   assert.equal(payload.host.profile, 'desktop')
   assert.equal(payload.capabilities.mcpManager, true)
+  assert.equal(payload.capabilities.tools, true)
+  assert.equal(payload.toolError, undefined)
 })
 
 test('tools routes list live MCP tools by server', async () => {
@@ -218,6 +220,55 @@ test('tools routes list live MCP tools by server', async () => {
   const missing = await call(handlers.tool, new Request('http://localhost/api/mcp-store/tool?name=context7&tool=nope'))
   assert.equal(missing.status, 404)
   assert.equal(missing.payload.error.code, 'unknown-tool')
+})
+
+test('state accepts the legacy schemas() registry API', async () => {
+  const runtime = createFakeRuntime()
+  runtime.ctx.tools = {
+    schemas() {
+      return [
+        { name: 'mcp__context7__resolve-library-id', description: 'Resolve a library id', parameters: { type: 'object' } },
+        { name: 'mcp__context7__get-docs', description: 'Fetch docs', parameters: { type: 'object' } },
+      ]
+    },
+  }
+  const handlers = createHandlers({ ctx: runtime.ctx, dataDirectory: 'C:/home/dsh-mcp-store', logger: runtime.ctx.logger, version: '0.1.0' })
+  const state = await call(handlers.state, new Request('http://localhost/api/mcp-store/state'))
+  assert.equal(state.payload.capabilities.tools, true)
+  assert.equal(state.payload.toolError, undefined)
+  assert.equal(state.payload.servers.find(server => server.name === 'context7').toolCount, 2)
+  const one = await call(handlers.tools, new Request('http://localhost/api/mcp-store/tools?name=context7'))
+  assert.deepEqual(one.payload.tools.map(tool => tool.rawName), ['get-docs', 'resolve-library-id'])
+})
+
+test('a missing tool registry reports an error and keeps the manager tool count', async () => {
+  const runtime = createFakeRuntime()
+  runtime.ctx.tools = {}
+  const handlers = createHandlers({ ctx: runtime.ctx, dataDirectory: 'C:/home/dsh-mcp-store', logger: runtime.ctx.logger, version: '0.1.0' })
+  const state = await call(handlers.state, new Request('http://localhost/api/mcp-store/state'))
+  assert.equal(state.payload.capabilities.tools, false)
+  assert.equal(state.payload.toolError, 'the Host tool registry is unavailable')
+  assert.equal(state.payload.servers.find(server => server.name === 'context7').toolCount, 2)
+  const one = await call(handlers.tools, new Request('http://localhost/api/mcp-store/tools?name=context7'))
+  assert.deepEqual(one.payload.tools, [])
+  assert.equal(one.payload.error, 'the Host tool registry is unavailable')
+})
+
+test('a throwing tool registry surfaces its message through the tools route', async () => {
+  const runtime = createFakeRuntime()
+  runtime.ctx.tools = {
+    getAll() {
+      const error = new Error('The selected tool registry is unavailable.')
+      error.code = 'TOOL_REGISTRY_UNAVAILABLE'
+      throw error
+    },
+  }
+  const handlers = createHandlers({ ctx: runtime.ctx, dataDirectory: 'C:/home/dsh-mcp-store', logger: runtime.ctx.logger, version: '0.1.0' })
+  const state = await call(handlers.state, new Request('http://localhost/api/mcp-store/state'))
+  assert.equal(state.payload.toolError, 'The selected tool registry is unavailable.')
+  assert.equal(state.payload.servers.find(server => server.name === 'context7').toolCount, 2)
+  const one = await call(handlers.tools, new Request('http://localhost/api/mcp-store/tools?name=context7'))
+  assert.equal(one.payload.error, 'The selected tool registry is unavailable.')
 })
 
 test('creates, updates, disables, and deletes a configured server', async () => {

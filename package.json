@@ -1,10 +1,11 @@
 {
   "name": "dsh-mcp-store",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP Store for DeepSeek Harness: a sidebar console to add, edit, enable, test, and reconnect MCP servers, browse the MCP tools each server provides, inspect every active plugin, and install MCP servers from the domestic open-source ModelScope MCP plaza plus a private local index and curated fallback.",
   "license": "Apache-2.0",
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "author": {
     "name": "Zmang-Tech",
@@ -35,12 +36,14 @@
     "sidebar-console"
   ],
   "engines": {
-    "node": ">=22.19.0"
+    "node": ">=22.19.0",
+    "dsh": "^0.2.2-rc.5 || ^0.3.0-rc.4"
   },
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\"",
     "check": "node --check index.js && node --check client.js && node scripts/validate.mjs && node --test \"tests/*.test.mjs\"",
-    "build:zip": "python3 scripts/build_zip.py"
+    "build:zip": "python3 scripts/build_zip.py",
+    "prepublishOnly": "npm run check"
   },
   "exports": {
     ".": "./index.js",

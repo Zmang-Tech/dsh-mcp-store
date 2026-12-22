@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.1
+
+Bug-fix release for DSH 0.3 tool discovery.
+
+- Fix **Tools** failing with "the Host tool registry is unavailable" for connected MCP servers
+  after the DSH 0.3 upgrade: the Host replaced `ctx.tools.schemas()` with `ctx.tools.getAll()`.
+  `lib/tools.js` now reads the live `ToolDefinition` list from `getAll()` and keeps `schemas()`
+  as a fallback for older DSH builds. The `capabilities.tools` probe uses the same check.
+- When the registry cannot be read, the per-server tool count falls back to the manager's
+  advertised `status.toolCount` instead of showing 0, while the Tools panel still reports the
+  actual read error.
+- Added unit tests for the new API path, legacy fallback, prefix matching, malformed entries,
+  and unavailable/throwing registries; route tests cover the state capability and tool count.
+- Verified against DSH 0.3.0-rc.4 on Windows Desktop; `engines.dsh` covers 0.2.2-rc.5 and 0.3.x.
+
 ## 0.1.0
 
 First release.
