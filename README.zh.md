@@ -122,7 +122,7 @@ MCP 服务）。只有两个服务是必需的：注册 JSON 路由的 Web 连�
 （<https://www.npmjs.com/package/dsh-mcp-store>）。
 
 打开 **设置 → 插件**，选择 **添加插件**，填写 `dsh-mcp-store`（或固定精确版本
-`dsh-mcp-store@0.1.1`）。插件列表会出现 `dsh-mcp-store` 组合包行，页面重新加载后侧边栏出现
+`dsh-mcp-store@0.1.2`）。插件列表会出现 `dsh-mcp-store` 组合包行，页面重新加载后侧边栏出现
 **MCP 商店** 入口。
 
 ### 从本地目录安装

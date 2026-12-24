@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.1.2
+
+Bug-fix release for the configuration editor and plugin toggles on DSH 0.3.
+
+- Fix **Validate and save** in the configuration tab failing with
+  "the Host answered non-JSON data (HTTP 404)". DSH 0.3 stores exact Fetch routes by path and
+  refuses a second registration for the same path, so the GET and POST handlers for `/config`
+  and `/plugins` could not both exist. Routes that share a path are now registered once with
+  their combined methods and dispatch by request method; configuration saving and plugin-row
+  toggling work again.
+- Fix the configuration tab's server-count label showing the raw `{count} 个服务` template
+  instead of the "Servers" label.
+- Strengthened route tests with a path-unique connection registry matching DSH 0.3, plus
+  dispatch coverage for GET and POST on the merged configuration route.
+- Verified saving a new MCP server through `POST /api/mcp-store/config` on DSH 0.3.0-rc.4; the
+  added server connects and exposes its tools.
+
 ## 0.1.1
 
 Bug-fix release for DSH 0.3 tool discovery.

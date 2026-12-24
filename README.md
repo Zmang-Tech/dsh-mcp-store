@@ -142,7 +142,7 @@ The published package is **`dsh-mcp-store`**
 (<https://www.npmjs.com/package/dsh-mcp-store>).
 
 Open **Settings → Plugins**, choose **Add plugin**, and enter `dsh-mcp-store` (or pin the exact
-version, `dsh-mcp-store@0.1.1`). The bundle row `dsh-mcp-store` appears in the plugin list, and the
+version, `dsh-mcp-store@0.1.2`). The bundle row `dsh-mcp-store` appears in the plugin list, and the
 **MCP Store** entry appears in the sidebar after the page reloads.
 
 ### From a local folder

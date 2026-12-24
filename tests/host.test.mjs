@@ -153,6 +153,9 @@ function createFakeRuntime() {
     connection: {
       fetch: {
         register(route) {
+          if (routes.some(existing => existing.path === route.path)) {
+            throw new Error(`connection: exact Fetch route "${route.path}" is already registered`)
+          }
           routes.push(route)
           return () => {}
         },
@@ -468,6 +471,35 @@ test('searches ModelScope through the API route and degrades to curated results'
   }
 })
 
+test('merges routes that share a path and dispatches GET and POST separately', async () => {
+  const runtime = createFakeRuntime()
+  const handlers = createHandlers({ ctx: runtime.ctx, dataDirectory: 'C:/home/dsh-mcp-store', logger: runtime.ctx.logger, version: '0.1.0' })
+  registerRoutes(runtime.ctx, handlers, runtime.ctx.logger)
+  const route = runtime.routes.find(candidate => candidate.path === '/api/mcp-store/config')
+  assert.ok(route !== undefined)
+  assert.deepEqual([...route.methods].sort(), ['GET', 'HEAD', 'POST'])
+
+  const read = await route.fetch(new Request('http://localhost/api/mcp-store/config', { method: 'GET' }))
+  assert.equal(read.status, 200)
+  const readPayload = await read.json()
+  assert.equal(readPayload.namespace.id, 'mcp-manager')
+  assert.equal(readPayload.servers.context7.command, 'npx')
+
+  const write = await route.fetch(new Request('http://localhost/api/mcp-store/config', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ yaml: 'servers: [', expectedRevision: 2 }),
+  }))
+  assert.equal(write.status, 400)
+  const writePayload = await write.json()
+  assert.equal(writePayload.ok, false)
+  assert.equal(writePayload.error.code, 'invalid-yaml')
+
+  const plugins = runtime.routes.find(candidate => candidate.path === '/api/mcp-store/plugins')
+  assert.ok(plugins !== undefined)
+  assert.deepEqual([...plugins.methods].sort(), ['GET', 'HEAD', 'POST'])
+})
+
 test('registers every route through the connection service', () => {
   const runtime = createFakeRuntime()
   const handlers = createHandlers({ ctx: runtime.ctx, dataDirectory: 'C:/home/dsh-mcp-store', logger: runtime.ctx.logger, version: '0.1.0' })
@@ -478,11 +510,15 @@ test('registers every route through the connection service', () => {
     return dispose
   }
   const effect = registerRoutes(runtime.ctx, handlers, runtime.ctx.logger)
-  assert.equal(runtime.routes.length, 14)
+  assert.equal(runtime.routes.length, 12)
+  assert.equal(new Set(runtime.routes.map(route => route.path)).size, 12)
+  assert.deepEqual([...runtime.routes.find(route => route.path === '/api/mcp-store/config').methods].sort(), ['GET', 'HEAD', 'POST'])
+  assert.deepEqual([...runtime.routes.find(route => route.path === '/api/mcp-store/plugins').methods].sort(), ['GET', 'HEAD', 'POST'])
   assert.ok(runtime.routes.some(route => route.path === '/api/mcp-store/state'))
   assert.ok(runtime.routes.some(route => route.path === '/api/mcp-store/market/install'))
   assert.ok(runtime.routes.every(route => route.requestBody === 'buffered'))
-  assert.ok(runtime.logs.some(line => line.includes('14/14 API routes registered')))
+  assert.ok(runtime.logs.some(line => line.includes('12/12 API routes registered')))
+  assert.ok(!runtime.logs.some(line => line.includes('cannot register')))
   assert.equal(typeof effect, 'function')
   for (const dispose of disposers.reverse()) {
     try { dispose() } catch { /* best effort */ }
