@@ -106,8 +106,8 @@ MCP 商店是 **DeepSeek Harness（DSH）** 的统一 MCP 与插件管理器：�
   组合包已将它作为 `mcp-manager` 行挂载。
 - 配置档中的设置与配置编辑器行（`@deepseek-ai/dsh-settings`、`@deepseek-ai/dsh-config-editor`），
   base 组合包已提供。
-- 已在 Windows 桌面的 DSH `0.3.0-rc.4` 上验证；`engines.dsh` 同样覆盖 `0.2.2-rc.5`（通过旧版
-  `ctx.tools.schemas()` 注册表接口）。其他表面可能不显示该侧边栏入口。
+- 已在 Windows 桌面的 DSH `0.4.0-rc.1` 上验证；`engines.dsh` 同样覆盖 DSH `0.2.2-rc.5` 与
+  0.3.x（包括旧版 `ctx.tools.schemas()` 注册表接口）。其他表面可能不显示该侧边栏入口。
 
 缺少服务不会导致插件激活失败——这里指插件**读取**的服务：MCP 管理器、设置、配置编辑器、插件
 管理器与工具注册表都是可选的；面板会说明缺失项并保留仍可工作的部分（例如仍会列出由插件注册的
@@ -122,7 +122,7 @@ MCP 服务）。只有两个服务是必需的：注册 JSON 路由的 Web 连�
 （<https://www.npmjs.com/package/dsh-mcp-store>）。
 
 打开 **设置 → 插件**，选择 **添加插件**，填写 `dsh-mcp-store`（或固定精确版本
-`dsh-mcp-store@0.1.2`）。插件列表会出现 `dsh-mcp-store` 组合包行，页面重新加载后侧边栏出现
+`dsh-mcp-store@0.1.3`）。插件列表会出现 `dsh-mcp-store` 组合包行，页面重新加载后侧边栏出现
 **MCP 商店** 入口。
 
 ### 从本地目录安装

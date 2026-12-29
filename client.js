@@ -1561,8 +1561,10 @@ window.__ModuleLoader__.load({
         props.onChange({ action: 'bundle', target: bundle.name, enabled: next })
       }
       function changePlugin(plugin, next) {
-        if (typeof plugin.patchId !== 'string') return
-        props.onChange({ action: 'plugin', target: plugin.patchId, enabled: next })
+        if (typeof plugin.patchId !== 'string' || typeof plugin.entryId !== 'string') return
+        // The plugin manager resolves toggled rows by Loader entry id, not the
+        // profile patch id that marks a row as addressable.
+        props.onChange({ action: 'plugin', target: plugin.entryId, enabled: next })
       }
       return h('div', { className: 'dshmcp-page' },
         h('div', { className: 'dshmcp-summary' },

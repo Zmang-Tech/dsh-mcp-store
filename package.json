@@ -1,6 +1,6 @@
 {
   "name": "dsh-mcp-store",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "MCP Store for DeepSeek Harness: a sidebar console to add, edit, enable, test, and reconnect MCP servers, browse the MCP tools each server provides, inspect every active plugin, and install MCP servers from the domestic open-source ModelScope MCP plaza plus a private local index and curated fallback.",
   "license": "Apache-2.0",
   "publishConfig": {
@@ -37,7 +37,7 @@
   ],
   "engines": {
     "node": ">=22.19.0",
-    "dsh": "^0.2.2-rc.5 || ^0.3.0-rc.4"
+    "dsh": "^0.2.2-rc.5 || ^0.3.0-rc.4 || ^0.4.0-rc.1"
   },
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\"",

@@ -23,6 +23,7 @@ function createFakeRuntime() {
   const logs = []
   const restarted = []
   const probed = []
+  const pluginChanges = []
   const store = {
     revision: 2,
     baseServers: {},
@@ -94,7 +95,7 @@ function createFakeRuntime() {
   const pluginManager = {
     async listPlugins() {
       return [
-        { entryId: 'dsh-mcp-store', moduleName: 'dsh-mcp-store', enabled: true, fiberPhase: 'active', patchId: 'dsh-mcp-store', meta: { title: { zh: 'MCP 管理器', en: 'MCP manager' } } },
+        { entryId: 'include:dsh-mcp-store', moduleName: 'dsh-mcp-store', enabled: true, fiberPhase: 'active', patchId: 'dsh-mcp-store', meta: { title: { zh: 'MCP 管理器', en: 'MCP manager' } } },
         { entryId: 'stray-row', moduleName: 'stray', enabled: false, fiberPhase: null, readOnlyReason: 'unaddressable' },
       ]
     },
@@ -109,7 +110,7 @@ function createFakeRuntime() {
         official: false,
         optional: false,
         removable: true,
-        rows: [{ rowId: 'dsh-mcp-store', moduleName: 'dsh-mcp-store', entryId: 'dsh-mcp-store' }],
+        rows: [{ rowId: 'dsh-mcp-store', moduleName: 'dsh-mcp-store', entryId: 'include:dsh-mcp-store' }],
         overrides: [],
       }]
     },
@@ -117,6 +118,7 @@ function createFakeRuntime() {
       return { changed: true, application: 'applied', stage: 'enable', target: name, enabled }
     },
     async setPluginEnabled(id, enabled) {
+      pluginChanges.push({ id, enabled })
       return { changed: true, application: 'restart-required', stage: 'enable', target: id, enabled, restartReason: 'host-module' }
     },
   }
@@ -162,7 +164,7 @@ function createFakeRuntime() {
       },
     },
   }
-  return { ctx, routes, logs, store, manager, pluginManager, restarted, probed }
+  return { ctx, routes, logs, store, manager, pluginManager, restarted, probed, pluginChanges }
 }
 
 function jsonRequest(path, body, method = 'POST') {
@@ -378,16 +380,32 @@ test('reports plugins, toggles bundles, and drops unaddressable rows', async () 
   assert.equal(inventory.payload.plugins.length, 2)
   assert.equal(inventory.payload.plugins[0].patchId, 'dsh-mcp-store')
   assert.equal(inventory.payload.plugins[1].readOnlyReason, 'unaddressable')
-  assert.equal(inventory.payload.bundles[0].rows[0].entryId, 'dsh-mcp-store')
+  assert.equal(inventory.payload.plugins[0].entryId, 'include:dsh-mcp-store')
+  assert.equal(inventory.payload.bundles[0].rows[0].entryId, 'include:dsh-mcp-store')
   assert.equal(inventory.payload.summary.active, 1)
 
   const bundle = await call(handlers.pluginChange, jsonRequest('/api/mcp-manager/plugins', { action: 'bundle', target: 'dsh-mcp-store', enabled: false }))
   assert.equal(bundle.payload.ok, true)
   assert.equal(bundle.payload.result.application, 'applied')
-  const row = await call(handlers.pluginChange, jsonRequest('/api/mcp-manager/plugins', { action: 'plugin', target: 'dsh-mcp-store', enabled: true }))
+  const row = await call(handlers.pluginChange, jsonRequest('/api/mcp-manager/plugins', { action: 'plugin', target: 'include:dsh-mcp-store', enabled: true }))
   assert.equal(row.payload.result.application, 'restart-required')
+  assert.equal(row.payload.result.target, 'include:dsh-mcp-store')
   const invalid = await call(handlers.pluginChange, jsonRequest('/api/mcp-manager/plugins', { action: 'nope', target: 'x', enabled: true }))
   assert.equal(invalid.status, 400)
+})
+
+test('plugin row changes normalize a legacy patch id to its Loader entry id', async () => {
+  const { handlers, pluginChanges } = createRuntimeHandlers()
+  const byEntry = await call(handlers.pluginChange, jsonRequest('/api/mcp-store/plugins', { action: 'plugin', target: 'include:dsh-mcp-store', enabled: false }))
+  assert.equal(byEntry.payload.ok, true)
+  assert.equal(byEntry.payload.result.target, 'include:dsh-mcp-store')
+  const byPatch = await call(handlers.pluginChange, jsonRequest('/api/mcp-store/plugins', { action: 'plugin', target: 'dsh-mcp-store', enabled: true }))
+  assert.equal(byPatch.payload.ok, true)
+  assert.equal(byPatch.payload.result.target, 'include:dsh-mcp-store')
+  assert.deepEqual(pluginChanges, [
+    { id: 'include:dsh-mcp-store', enabled: false },
+    { id: 'include:dsh-mcp-store', enabled: true },
+  ])
 })
 
 test('lists market sources and curated market results', async () => {

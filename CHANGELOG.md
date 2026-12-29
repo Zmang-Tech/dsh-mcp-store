@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.3
+
+DSH 0.4 compatibility release.
+
+- Support DSH 0.4.0-rc.1: `engines.dsh` now covers `^0.4.0-rc.1` alongside the DSH 0.2.2 and
+  0.3 ranges. Verified the sidebar console, MCP manager and tool reads, configuration save,
+  reconnects, and plugin toggles on DSH 0.4.0-rc.1.
+- Fix plugin-row switches sending the profile patch id as their target. DSH's
+  `pluginManager.setPluginEnabled` resolves rows by Loader `entryId`, so row switches were
+  refused with `unknown-plugin`. The client now sends `entryId`, and the Host route also
+  normalizes a legacy `patchId` target to the matching `entryId`.
+- Added a client interaction test for the toggle target and route coverage for legacy
+  patch-id normalization.
+
 ## 0.1.2
 
 Bug-fix release for the configuration editor and plugin toggles on DSH 0.3.

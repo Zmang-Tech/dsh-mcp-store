@@ -125,8 +125,9 @@ The **配置文件** tab is the escape hatch for exact edits and bulk changes:
   The standard Web and Desktop bundles mount it as the `mcp-manager` row.
 - The profile's settings and config-editor rows (`@deepseek-ai/dsh-settings`, `@deepseek-ai/dsh-config-editor`),
   which the base bundle already provides.
-- Verified against DSH `0.3.0-rc.4` on Windows Desktop; `engines.dsh` also covers `0.2.2-rc.5`
-  through its legacy `ctx.tools.schemas()` registry method. Other surfaces may hide the sidebar entry.
+- Verified against DSH `0.4.0-rc.1` on Windows Desktop; `engines.dsh` also covers DSH `0.2.2-rc.5`
+  and `0.3.x` (including the legacy `ctx.tools.schemas()` registry method). Other surfaces may
+  hide the sidebar entry.
 
 Missing services do not fail plugin activation for the parts this plugin *reads*: the MCP manager,
 settings, config editor, plugin manager, and tool registry are all optional and the panel reports
@@ -142,7 +143,7 @@ The published package is **`dsh-mcp-store`**
 (<https://www.npmjs.com/package/dsh-mcp-store>).
 
 Open **Settings → Plugins**, choose **Add plugin**, and enter `dsh-mcp-store` (or pin the exact
-version, `dsh-mcp-store@0.1.2`). The bundle row `dsh-mcp-store` appears in the plugin list, and the
+version, `dsh-mcp-store@0.1.3`). The bundle row `dsh-mcp-store` appears in the plugin list, and the
 **MCP Store** entry appears in the sidebar after the page reloads.
 
 ### From a local folder

@@ -64,6 +64,23 @@ function render(node) {
   return render(props ? props.children : '')
 }
 
+function collectNodes(node, predicate, out = []) {
+  if (node === null || node === undefined || node === false || node === true) return out
+  if (Array.isArray(node)) {
+    for (const child of node) collectNodes(child, predicate, out)
+    return out
+  }
+  if (typeof node !== 'object') return out
+  const { type, props } = node
+  if (typeof type === 'function') {
+    collectNodes(type(props), predicate, out)
+    return out
+  }
+  if (predicate(node)) out.push(node)
+  if (props && props.children !== undefined) collectNodes(props.children, predicate, out)
+  return out
+}
+
 function makeT(module, language = 'en') {
   const dict = language === 'zh' ? module.__test.ZH : module.__test.EN
   return (key, params) => module.__test.translate(dict, key, params)
@@ -268,6 +285,44 @@ test('plugins tab renders bundles, rows, and read-only rows', () => {
   assert.match(tree, /MCP manager bundle/)
   assert.match(tree, /stray-plugin/)
   assert.match(tree, /Read-only/)
+})
+
+test('plugin row switches send the Loader entry id, not the profile patch id', () => {
+  const { module } = loadModule()
+  const t = makeT(module, 'en')
+  const localize = makeLocalize(module)
+  const changes = []
+  const data = {
+    available: true,
+    summary: { plugins: 1, active: 1, failed: 0, disabled: 0, bundles: 1, bundlesEnabled: 1 },
+    bundles: [{
+      name: 'dsh-mcp-store', version: '0.1.3', description: 'MCP manager bundle', enabled: true, installed: true,
+      availability: 'profile', official: false, optional: false, removable: true,
+      rows: [{ rowId: 'dsh-mcp-store', moduleName: 'dsh-mcp-store', entryId: 'include:dsh-mcp-store' }], overrides: [],
+    }],
+    plugins: [
+      { entryId: 'include:dsh-mcp-store', moduleName: 'dsh-mcp-store', enabled: false, fiberPhase: 'active', patchId: 'dsh-mcp-store', meta: { title: 'MCP Store' } },
+    ],
+  }
+  const tree = module.__test.PluginsTab({
+    t, localize, data, loading: false, error: null, busy: null,
+    onReload() {}, onChange(request) { changes.push(request) }, onOpenBuiltin() {},
+  })
+  const toggles = collectNodes(tree, node => node.type === 'button' && node.props?.role === 'switch')
+  const rowToggle = toggles.find(node => node.props['aria-label'] === 'Enable dsh-mcp-store')
+  assert.ok(rowToggle, 'plugin row switch rendered')
+  rowToggle.props.onClick()
+  assert.equal(changes.length, 1)
+  assert.equal(changes[0].action, 'plugin')
+  assert.equal(changes[0].target, 'include:dsh-mcp-store')
+  assert.equal(changes[0].enabled, true)
+  const bundleToggle = toggles.find(node => node.props['aria-label'] === 'Disable dsh-mcp-store')
+  assert.ok(bundleToggle, 'bundle switch rendered')
+  bundleToggle.props.onClick()
+  assert.equal(changes.length, 2)
+  assert.equal(changes[1].action, 'bundle')
+  assert.equal(changes[1].target, 'dsh-mcp-store')
+  assert.equal(changes[1].enabled, false)
 })
 
 test('install dialog shows deploy token and declared env fields', () => {
